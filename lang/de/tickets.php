@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'Hoch',
     'setting_push' => 'Neue Tickets und Antworten erreichen den Support über die Glocke und als App-Benachrichtigung auf Handys, auf denen Push von Simplify an ist.',
+    'attach' => 'Screenshots anhängen',
+    'attach_help' => 'PNG, JPG, WebP oder GIF, bis zu :count Dateien mit je :size MB.',
+    'attachments' => 'Screenshots',
+    'uploading' => 'Wird hochgeladen…',
+    'download' => 'Herunterladen',
+    'setting_email' => 'E-Mails senden',
+    'setting_email_help' => 'Nutzt die Mail-Einstellungen des Panels. Der Support bekommt eine E-Mail bei neuen Tickets und Antworten, der Kunde bei jeder Antwort des Supports. Interne Notizen werden nie gemailt.',
 ];

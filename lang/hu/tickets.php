@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normál',
     'priority_high' => 'Magas',
     'setting_push' => 'Az új jegyek és válaszok a csengőben érkeznek a támogatáshoz, és alkalmazásértesítésként azokon a telefonokon, ahol a Simplify push be van kapcsolva.',
+    'attach' => 'Képernyőképek csatolása',
+    'attach_help' => 'PNG, JPG, WebP vagy GIF, legfeljebb :count fájl, egyenként :size MB.',
+    'attachments' => 'Képernyőképek',
+    'uploading' => 'Feltöltés…',
+    'download' => 'Letöltés',
+    'setting_email' => 'E-mailek küldése',
+    'setting_email_help' => 'A panel levelezési beállításait használja. A támogatás e-mailt kap az új jegyekről és válaszokról, az ügyfél minden válaszról. Belső jegyzetet sosem küld e-mailben.',
 ];

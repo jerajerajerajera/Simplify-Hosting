@@ -46,15 +46,18 @@ itself and sends nothing anywhere: it only shows your links.
 
 Turn on **Let customers open tickets** in the settings. Customers then get **Support** in each server's menu and
 **My tickets** in their account menu. A ticket has a subject, a priority (Low, Normal or High), one of your own
-categories, and optionally the server's last 100 console lines. Tickets without a server (billing, general questions)
+categories, optionally the server's last 100 console lines, and up to three screenshots (PNG, JPG, WebP or
+GIF, 5 MB each). Screenshots stay on the panel's private disk: only the customer and support can download them, and a
+screenshot with an internal note only support. Tickets without a server (billing, general questions)
 are allowed unless you turn that off.
 
 Support works in **Tickets** under **Simplify** in Admin: filter by Open, Waiting for customer, Closed or Assigned to
 me, answer the customer or write an internal note the customer never sees, and set the status, priority and who
 handles it. Root admins handle tickets, and so does every role with **Ticket › Handle** under People › Roles.
 
-New tickets and replies reach support in the bell, and as an app notification on phones where Simplify's push is on.
-The customer hears of every answer the same way. With **Close tickets after 7 days** on, a ticket that waits a week for
+New tickets and replies reach support in the bell, as an app notification on phones where Simplify's push is on, and
+by email with the panel's own mail settings (**Send emails**, on by default). The customer hears of every answer the
+same way. Internal notes are never sent anywhere, and a panel without working mail still saves every ticket. With **Close tickets after 7 days** on, a ticket that waits a week for
 the customer closes; a reply opens it again.
 
 Another add-on can start a ticket with a text filled in, for example Explain with an explained error:

@@ -79,4 +79,11 @@ return [
     'priority_normal' => '보통',
     'priority_high' => '높음',
     'setting_push' => '새 티켓과 답장은 종 모양 알림과, Simplify 푸시가 켜진 휴대폰의 앱 알림으로 지원팀에 전달됩니다.',
+    'attach' => '스크린샷 첨부',
+    'attach_help' => 'PNG, JPG, WebP 또는 GIF, 파일당 :size MB, 최대 :count개.',
+    'attachments' => '스크린샷',
+    'uploading' => '업로드 중…',
+    'download' => '다운로드',
+    'setting_email' => '이메일 보내기',
+    'setting_email_help' => '패널의 메일 설정을 사용합니다. 지원팀은 새 티켓과 답장마다, 고객은 답변마다 이메일을 받습니다. 내부 메모는 메일로 보내지 않습니다.',
 ];

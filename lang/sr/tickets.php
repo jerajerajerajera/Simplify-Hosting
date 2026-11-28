@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normalan',
     'priority_high' => 'Visok',
     'setting_push' => 'Novi tiketi i odgovori stižu podršci u zvonce i kao obaveštenje aplikacije na telefonima gde je uključen push Simplify-ja.',
+    'attach' => 'Priloži snimke ekrana',
+    'attach_help' => 'PNG, JPG, WebP ili GIF, do :count fajlova od po :size MB.',
+    'attachments' => 'Snimci ekrana',
+    'uploading' => 'Otpremanje…',
+    'download' => 'Preuzmi',
+    'setting_email' => 'Šalji imejlove',
+    'setting_email_help' => 'Koristi podešavanja pošte panela. Podrška dobija imejl za nove tikete i odgovore, klijent za svaki odgovor. Interne beleške se nikada ne šalju.',
 ];

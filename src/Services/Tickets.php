@@ -12,13 +12,18 @@ use App\Repositories\Daemon\DaemonServerRepository;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Simplify\Hosting\Filament\Admin\Pages\Tickets as StaffTickets;
 use Simplify\Hosting\Filament\App\Pages\MyTickets;
 use Simplify\Hosting\Filament\Server\Pages\Support;
 use Simplify\Hosting\Models\Ticket;
+use Simplify\Hosting\Models\TicketAttachment;
 use Simplify\Hosting\Models\TicketMessage;
+use Simplify\Hosting\Notifications\TicketMail;
 use Throwable;
 
 /**
@@ -35,6 +40,16 @@ final class Tickets
     public const BODY = 5000;
 
     public const LOG = 20000;
+
+    /** Screenshots per message, their size in kilobytes and their types. */
+    public const FILES = 3;
+
+    public const FILE_KB = 5120;
+
+    public const FILE_TYPES = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+
+    /** Where attachments live on the panel's local (private) disk. */
+    public const FILE_DIRECTORY = 'simplify-hosting/tickets';
 
     /** A customer has at most this many tickets open at once. */
     public const OPEN_LIMIT = 10;
@@ -79,10 +94,14 @@ final class Tickets
         return self::ofCustomer($user)->whereKey($ticket->id)->exists();
     }
 
-    /** Opens a ticket with its first message, and tells support. */
-    public static function open(User $user, ?Server $server, string $subject, ?string $category, string $body, ?string $log = null, string $priority = 'normal'): Ticket
+    /**
+     * Opens a ticket with its first message, and tells support.
+     *
+     * @param  list<UploadedFile>  $files
+     */
+    public static function open(User $user, ?Server $server, string $subject, ?string $category, string $body, ?string $log = null, string $priority = 'normal', array $files = []): Ticket
     {
-        $ticket = DB::transaction(function () use ($user, $server, $subject, $category, $body, $log, $priority) {
+        $ticket = DB::transaction(function () use ($user, $server, $subject, $category, $body, $log, $priority, $files) {
             $ticket = Ticket::query()->create([
                 'user_id' => $user->id,
                 'server_id' => $server?->id,
@@ -94,11 +113,11 @@ final class Tickets
                 'customer_unread' => false,
                 'last_reply_at' => now(),
             ]);
-            self::message($ticket, $user, $body, false, false, $log);
+            self::message($ticket, $user, $body, false, false, $log, $files);
 
             return $ticket;
         });
-        self::tellStaff($ticket, $user, __(self::T.'notify_new', ['id' => $ticket->id]));
+        self::tellStaff($ticket, $user, __(self::T.'notify_new', ['id' => $ticket->id]), $body);
 
         return $ticket;
     }
@@ -107,10 +126,11 @@ final class Tickets
      * A reply in a ticket. From support it waits for the customer; an internal note changes nothing for the customer.
      * From the customer it is support's turn again, also on a closed ticket.
      */
-    public static function reply(Ticket $ticket, User $user, string $body, bool $staff, bool $internal = false): TicketMessage
+    /** @param list<UploadedFile> $files */
+    public static function reply(Ticket $ticket, User $user, string $body, bool $staff, bool $internal = false, array $files = []): TicketMessage
     {
         $internal = $staff && $internal;
-        $message = self::message($ticket, $user, $body, $staff, $internal);
+        $message = self::message($ticket, $user, $body, $staff, $internal, null, $files);
         if ($internal) {
             return $message;
         }
@@ -118,8 +138,8 @@ final class Tickets
             ? ['status' => Ticket::ANSWERED, 'customer_unread' => true, 'last_reply_at' => now(), 'closed_at' => null]
             : ['status' => Ticket::OPEN, 'staff_unread' => true, 'last_reply_at' => now(), 'closed_at' => null])->save();
         $staff
-            ? self::tellCustomer($ticket, __(self::T.'notify_answered', ['id' => $ticket->id]))
-            : self::tellStaff($ticket, $user, __(self::T.'notify_reply', ['id' => $ticket->id]));
+            ? self::tellCustomer($ticket, __(self::T.'notify_answered', ['id' => $ticket->id]), $body)
+            : self::tellStaff($ticket, $user, __(self::T.'notify_reply', ['id' => $ticket->id]), $body);
 
         return $message;
     }
@@ -214,9 +234,10 @@ final class Tickets
         return MyTickets::getUrl(['ticket' => $ticket->id], panel: 'app');
     }
 
-    private static function message(Ticket $ticket, User $user, string $body, bool $staff, bool $internal, ?string $log = null): TicketMessage
+    /** @param list<UploadedFile> $files */
+    private static function message(Ticket $ticket, User $user, string $body, bool $staff, bool $internal, ?string $log = null, array $files = []): TicketMessage
     {
-        return TicketMessage::query()->create([
+        $message = TicketMessage::query()->create([
             'ticket_id' => $ticket->id,
             'user_id' => $user->id,
             'staff' => $staff,
@@ -224,18 +245,56 @@ final class Tickets
             'body' => mb_substr(trim($body), 0, self::BODY),
             'log' => $log === null || trim($log) === '' ? null : mb_substr($log, 0, self::LOG),
         ]);
+        foreach (array_slice($files, 0, self::FILES) as $file) {
+            self::attach($message, $file);
+        }
+
+        return $message;
+    }
+
+    /** Stores one screenshot under a random name; the caller has checked its type and size. */
+    private static function attach(TicketMessage $message, UploadedFile $file): void
+    {
+        $extension = strtolower((string) $file->guessExtension());
+        if (! in_array($extension, self::FILE_TYPES, true) || $file->getSize() > self::FILE_KB * 1024) {
+            return;
+        }
+        $path = $file->storeAs(self::FILE_DIRECTORY.'/'.$message->ticket_id, Str::random(40).'.'.$extension, 'local');
+        if ($path === false) {
+            return;
+        }
+        $name = preg_replace('/[^\pL\pN._ -]+/u', '', $file->getClientOriginalName()) ?: 'screenshot.'.$extension;
+        TicketAttachment::query()->create([
+            'ticket_id' => $message->ticket_id,
+            'message_id' => $message->id,
+            'name' => mb_substr($name, -120),
+            'path' => $path,
+            'mime' => (string) $file->getMimeType(),
+            'size' => (int) $file->getSize(),
+        ]);
+    }
+
+    /** The image as a data URL for a small preview in the conversation; null for a large or missing file. */
+    public static function preview(TicketAttachment $attachment): ?string
+    {
+        $disk = Storage::disk('local');
+        if ($attachment->size > 1024 * 1024 || ! $disk->exists($attachment->path)) {
+            return null;
+        }
+
+        return 'data:'.$attachment->mime.';base64,'.base64_encode((string) $disk->get($attachment->path));
     }
 
     /** The one it is assigned to, otherwise everyone of support; never the writer. */
-    private static function tellStaff(Ticket $ticket, User $writer, string $title): void
+    private static function tellStaff(Ticket $ticket, User $writer, string $title, string $text): void
     {
         $ids = $ticket->assigned_to !== null ? [$ticket->assigned_to] : self::staffIds();
-        self::tell(array_values(array_diff($ids, [$writer->id])), $title, $ticket, self::staffUrl($ticket));
+        self::tell(array_values(array_diff($ids, [$writer->id])), $title, $ticket, self::staffUrl($ticket), $text);
     }
 
-    private static function tellCustomer(Ticket $ticket, string $title): void
+    private static function tellCustomer(Ticket $ticket, string $title, string $text): void
     {
-        self::tell([$ticket->user_id], $title, $ticket, self::customerUrl($ticket));
+        self::tell([$ticket->user_id], $title, $ticket, self::customerUrl($ticket), $text);
     }
 
     /**
@@ -268,6 +327,31 @@ final class Tickets
         } catch (Throwable $e) {
             // A notification that fails must not lose the message that was just written.
             report($e);
+        }
+        if (Settings::get('tickets_email')) {
+            self::mail($users, new TicketMail($ticket, $title, $text, $url));
+        }
+    }
+
+    /**
+     * One email per person, right away. A panel without working mail settings loses the email, never the ticket:
+     * the failure goes to the panel log once per request.
+     *
+     * @param  iterable<User>  $users
+     */
+    private static function mail(iterable $users, TicketMail $mail): void
+    {
+        foreach ($users as $recipient) {
+            if (! filter_var($recipient->email, FILTER_VALIDATE_EMAIL)) {
+                continue;
+            }
+            try {
+                $recipient->notifyNow($mail);
+            } catch (Throwable $e) {
+                logger()->warning('Simplify Hosting could not email about ticket #'.$mail->ticket->id.': '.$e->getMessage());
+
+                return;
+            }
         }
     }
 }

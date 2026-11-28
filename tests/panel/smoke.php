@@ -14,6 +14,9 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithSession;
 use Illuminate\Foundation\Testing\Concerns\MakesHttpRequests;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Notification as Notifications;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 use Simplify\Core\Addons\Addon;
@@ -27,6 +30,8 @@ use Simplify\Hosting\HostingAddon;
 use Simplify\Hosting\Livewire\HostingSettingsForm;
 use Simplify\Hosting\Livewire\TicketDesk;
 use Simplify\Hosting\Models\Ticket;
+use Simplify\Hosting\Models\TicketAttachment;
+use Simplify\Hosting\Notifications\TicketMail;
 use Simplify\Hosting\Services\BillingSystems;
 use Simplify\Hosting\Services\Settings;
 use Simplify\Hosting\Services\Tickets;
@@ -326,6 +331,59 @@ step('support answers, keeps a note to itself, and the customer hears of the ans
     $html = Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)->html();
     must(str_contains($html, 'Java 21') && ! str_contains($html, 'Java version is wrong'), 'the customer sees the internal note, or not the answer');
     must(! $ticket->refresh()->customer_unread, 'opening the ticket did not mark the answer read');
+});
+step('a screenshot goes with a ticket and only the right people download it', function () use ($admin, $customer, $stranger, $server) {
+    $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==');
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
+    Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'server', 'serverId' => $server->id])
+        ->call('start')->set('subject', 'Smoke: screenshot')->set('message', 'See the picture.')->set('category', 'Technical problem')
+        ->set('attachLog', false)->set('uploads', [UploadedFile::fake()->createWithContent('not-a-picture.png', 'plain text')])
+        ->call('create')->assertHasErrors(['uploads.0']);
+    Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'server', 'serverId' => $server->id])
+        ->call('start')->set('subject', 'Smoke: screenshot')->set('message', 'See the picture.')->set('category', 'Technical problem')
+        ->set('attachLog', false)->set('uploads', [UploadedFile::fake()->createWithContent('crash.png', $png)])
+        ->call('create')->assertHasNoErrors();
+    $ticket = Ticket::query()->where('subject', 'Smoke: screenshot')->latest('id')->firstOrFail();
+    $file = TicketAttachment::query()->where('ticket_id', $ticket->id)->first();
+    must($file !== null && $file->name === 'crash.png' && Storage::disk('local')->exists($file->path), 'the screenshot was not stored: '.json_encode($file));
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)->call('download', $file->id)->assertFileDownloaded('crash.png');
+    try {
+        Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->call('download', $file->id)->assertNotFound();
+        $closed = true;
+    } catch (HttpException $e) {
+        $closed = $e->getStatusCode() === 404;
+    }
+    must($closed, 'another customer downloads the screenshot');
+    // A screenshot with an internal note stays with support.
+    Tickets::reply($ticket, $admin, 'Smoke: our own picture', true, true, [UploadedFile::fake()->createWithContent('internal.png', $png)]);
+    $note = TicketAttachment::query()->where('ticket_id', $ticket->id)->where('name', 'internal.png')->firstOrFail();
+    try {
+        Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'account'])->call('download', $note->id)->assertNotFound();
+        $hidden = true;
+    } catch (HttpException $e) {
+        $hidden = $e->getStatusCode() === 404;
+    }
+    must($hidden, 'the customer downloads a screenshot of an internal note');
+});
+step('tickets send emails, and a panel without working mail still saves the ticket', function () use ($admin, $customer) {
+    Notifications::fake();
+    $ticket = Tickets::open($customer, null, 'Smoke: email', null, 'Does email work?');
+    Notifications::assertSentTo($admin, TicketMail::class, fn (TicketMail $mail) => $mail->ticket->is($ticket) && str_contains($mail->toMail($admin)->subject, '[Ticket #'.$ticket->id.']'));
+    Tickets::reply($ticket, $admin, 'Smoke: internal', true, true);
+    Notifications::assertNotSentTo($customer, TicketMail::class);
+    Tickets::reply($ticket, $admin, 'Smoke: yes', true);
+    Notifications::assertSentTo($customer, TicketMail::class);
+    Settings::save(['tickets_email' => false]);
+    Settings::flush();
+    $quiet = Tickets::open($customer, null, 'Smoke: no email', null, 'Quiet please.');
+    Notifications::assertNotSentTo($admin, TicketMail::class, fn (TicketMail $mail) => $mail->ticket->is($quiet));
+    Settings::save(['tickets_email' => true]);
+});
+step('a panel without working mail still saves the ticket', function () use ($customer) {
+    config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => '127.0.0.1', 'mail.mailers.smtp.port' => 9, 'mail.mailers.smtp.timeout' => 2]);
+    $ticket = Tickets::open($customer, null, 'Smoke: broken mail', null, 'The mail server is down.');
+    must($ticket->exists && $ticket->messages()->count() === 1, 'a mail error lost the ticket');
 });
 // In a step of its own: a request to Admin earlier in the same process leaves Admin's render hooks behind.
 step('My tickets opens from the account menu', function () use ($customer) {

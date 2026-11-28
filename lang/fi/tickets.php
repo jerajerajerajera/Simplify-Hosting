@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normaali',
     'priority_high' => 'Korkea',
     'setting_push' => 'Uudet tiketit ja vastaukset tulevat tuelle kelloon ja sovellusilmoituksena puhelimiin, joissa Simplifyn push on päällä.',
+    'attach' => 'Liitä kuvakaappauksia',
+    'attach_help' => 'PNG, JPG, WebP tai GIF, enintään :count tiedostoa, kukin :size Mt.',
+    'attachments' => 'Kuvakaappaukset',
+    'uploading' => 'Ladataan…',
+    'download' => 'Lataa',
+    'setting_email' => 'Lähetä sähköposteja',
+    'setting_email_help' => 'Käyttää paneelin sähköpostiasetuksia. Tuki saa sähköpostin uusista tiketeistä ja vastauksista, asiakas jokaisesta vastauksesta. Sisäisiä muistiinpanoja ei koskaan lähetetä.',
 ];

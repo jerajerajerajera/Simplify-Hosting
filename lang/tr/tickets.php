@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'Yüksek',
     'setting_push' => 'Yeni talepler ve yanıtlar desteğe zil simgesinde ve Simplify push\'un açık olduğu telefonlarda uygulama bildirimi olarak ulaşır.',
+    'attach' => 'Ekran görüntüsü ekle',
+    'attach_help' => 'PNG, JPG, WebP veya GIF, her biri :size MB\'a kadar en fazla :count dosya.',
+    'attachments' => 'Ekran görüntüleri',
+    'uploading' => 'Yükleniyor…',
+    'download' => 'İndir',
+    'setting_email' => 'E-posta gönder',
+    'setting_email_help' => 'Panelin e-posta ayarlarını kullanır. Destek yeni talepler ve yanıtlar için, müşteri her yanıt için e-posta alır. Dahili notlar asla gönderilmez.',
 ];

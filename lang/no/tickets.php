@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'Høy',
     'setting_push' => 'Nye saker og svar når support i bjellen og som appvarsel på telefoner der push fra Simplify er på.',
+    'attach' => 'Legg ved skjermbilder',
+    'attach_help' => 'PNG, JPG, WebP eller GIF, opptil :count filer på :size MB hver.',
+    'attachments' => 'Skjermbilder',
+    'uploading' => 'Laster opp…',
+    'download' => 'Last ned',
+    'setting_email' => 'Send e-post',
+    'setting_email_help' => 'Bruker panelets e-postinnstillinger. Support får e-post ved nye saker og svar, kunden ved hvert svar. Interne notater sendes aldri.',
 ];

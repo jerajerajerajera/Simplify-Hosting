@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Bình thường',
     'priority_high' => 'Cao',
     'setting_push' => 'Phiếu và câu trả lời mới đến bộ phận hỗ trợ trong chuông và dưới dạng thông báo ứng dụng trên điện thoại đã bật push của Simplify.',
+    'attach' => 'Đính kèm ảnh chụp màn hình',
+    'attach_help' => 'PNG, JPG, WebP hoặc GIF, tối đa :count tệp, mỗi tệp :size MB.',
+    'attachments' => 'Ảnh chụp màn hình',
+    'uploading' => 'Đang tải lên…',
+    'download' => 'Tải xuống',
+    'setting_email' => 'Gửi email',
+    'setting_email_help' => 'Dùng cài đặt email của panel. Bộ phận hỗ trợ nhận email khi có phiếu và trả lời mới, khách hàng nhận email cho mỗi câu trả lời. Ghi chú nội bộ không bao giờ được gửi.',
 ];

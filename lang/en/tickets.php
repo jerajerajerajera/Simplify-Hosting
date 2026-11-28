@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'High',
     'setting_push' => 'New tickets and replies reach support in the bell, and as an app notification on phones where Simplify\'s push is on.',
+    'attach' => 'Attach screenshots',
+    'attach_help' => 'PNG, JPG, WebP or GIF, up to :count files of :size MB each.',
+    'attachments' => 'Screenshots',
+    'uploading' => 'Uploading…',
+    'download' => 'Download',
+    'setting_email' => 'Send emails',
+    'setting_email_help' => 'Uses the panel\'s mail settings. Support gets an email for new tickets and replies, the customer for each answer. Internal notes are never emailed.',
 ];

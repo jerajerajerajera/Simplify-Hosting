@@ -79,4 +79,11 @@ return [
     'priority_normal' => '一般',
     'priority_high' => '高',
     'setting_push' => '新工單和回覆會出現在支援人員的鈴鐺中，並在開啟了 Simplify 推播的手機上以應用程式通知送達。',
+    'attach' => '附加螢幕截圖',
+    'attach_help' => 'PNG、JPG、WebP 或 GIF，最多 :count 個檔案，每個 :size MB。',
+    'attachments' => '螢幕截圖',
+    'uploading' => '上傳中…',
+    'download' => '下載',
+    'setting_email' => '傳送電子郵件',
+    'setting_email_help' => '使用面板的郵件設定。支援人員會收到新工單和回覆的郵件，客戶會收到每則答覆的郵件。內部備註從不寄出。',
 ];

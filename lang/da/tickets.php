@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'Høj',
     'setting_push' => 'Nye tickets og svar når support i klokken og som app-notifikation på telefoner, hvor push fra Simplify er slået til.',
+    'attach' => 'Vedhæft skærmbilleder',
+    'attach_help' => 'PNG, JPG, WebP eller GIF, op til :count filer på :size MB hver.',
+    'attachments' => 'Skærmbilleder',
+    'uploading' => 'Uploader…',
+    'download' => 'Download',
+    'setting_email' => 'Send e-mails',
+    'setting_email_help' => 'Bruger panelets mailindstillinger. Support får en e-mail ved nye tickets og svar, kunden ved hvert svar. Interne noter bliver aldrig mailet.',
 ];

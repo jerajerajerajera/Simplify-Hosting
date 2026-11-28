@@ -43,3 +43,16 @@
 .sh-facts{display:grid;gap:.15rem;margin-top:.75rem;font-size:.875rem}
 .sh-facts dt{color:var(--sh-muted);font-size:.75rem;margin-top:.5rem}
 .sh-facts dd{margin:0;overflow-wrap:anywhere}
+.sh-files{display:flex;flex-wrap:wrap;gap:.5rem}
+.sh-file{all:unset;cursor:pointer;display:grid;gap:.25rem;width:7.5rem;font-size:.75rem;color:var(--sh-muted)}
+.sh-file img{width:7.5rem;height:5rem;object-fit:cover;border-radius:.45rem;border:1px solid var(--sh-line)}
+.sh-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-file:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:.45rem}
+.sh-file-icon{width:1.1rem;height:1.1rem}
+.sh-file>.sh-file-icon{width:7.5rem;height:5rem;padding:1.6rem;box-sizing:border-box;border:1px solid var(--sh-line);border-radius:.45rem}
+.sh-uploads{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sh-pick{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.875rem;font-weight:500;padding:.35rem .7rem;border:1px solid var(--sh-line);border-radius:.5rem}
+.sh-pick:focus-within{outline:2px solid currentColor;outline-offset:2px}
+.sh-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sh-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;padding:.15rem .3rem .15rem .55rem;border-radius:999px;background:var(--sh-raised)}
+.sh-chip button{all:unset;cursor:pointer;display:inline-flex}

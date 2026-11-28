@@ -104,6 +104,7 @@ final class HostingSettingsForm extends Component implements HasSchemas
             Toggle::make('tickets')->label(__($t.'setting_on'))->helperText(__($t.'setting_on_help')),
             Toggle::make('tickets_without_server')->label(__($t.'setting_without_server'))->helperText(__($t.'setting_without_server_help')),
             Toggle::make('tickets_auto_close')->label(__($t.'setting_auto_close')),
+            Toggle::make('tickets_email')->label(__($t.'setting_email'))->helperText(__($t.'setting_email_help')),
             TagsInput::make('ticket_categories')->label(__($t.'setting_categories'))->helperText(__($t.'setting_categories_help'))
                 ->placeholder(__($t.'setting_categories_placeholder'))->splitKeys(['Enter', ','])->reorderable(),
             Textarea::make('ticket_intro')->label(__($t.'setting_intro'))->helperText(__($t.'setting_intro_help'))

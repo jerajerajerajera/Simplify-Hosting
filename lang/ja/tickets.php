@@ -79,4 +79,11 @@ return [
     'priority_normal' => '通常',
     'priority_high' => '高',
     'setting_push' => '新しいチケットと返信は、ベルと、Simplify のプッシュがオンのスマートフォンへのアプリ通知でサポートに届きます。',
+    'attach' => 'スクリーンショットを添付',
+    'attach_help' => 'PNG、JPG、WebP、GIF、各 :size MB まで最大 :count ファイル。',
+    'attachments' => 'スクリーンショット',
+    'uploading' => 'アップロード中…',
+    'download' => 'ダウンロード',
+    'setting_email' => 'メールを送信',
+    'setting_email_help' => 'パネルのメール設定を使います。サポートには新しいチケットと返信、お客様には回答ごとにメールが届きます。内部メモはメールされません。',
 ];

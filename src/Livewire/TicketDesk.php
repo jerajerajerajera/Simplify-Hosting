@@ -11,13 +11,17 @@ use Filament\Notifications\Notification;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use Simplify\Hosting\Models\Ticket;
+use Simplify\Hosting\Models\TicketAttachment;
 use Simplify\Hosting\Services\Settings;
 use Simplify\Hosting\Services\Tickets;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * The tickets on one page: a list, a new ticket and one conversation. The same component serves the server's Support
@@ -26,6 +30,8 @@ use Simplify\Hosting\Services\Tickets;
  */
 final class TicketDesk extends Component
 {
+    use WithFileUploads;
+
     private const T = 'simplify-hosting::tickets.';
 
     public const FILTERS = ['open', 'answered', 'closed', 'mine', 'all'];
@@ -65,6 +71,12 @@ final class TicketDesk extends Component
     public string $log = '';
 
     public string $reply = '';
+
+    /** @var array<int, mixed> screenshots for a new ticket */
+    public array $uploads = [];
+
+    /** @var array<int, mixed> screenshots for a reply */
+    public array $replyUploads = [];
 
     public bool $internal = false;
 
@@ -178,6 +190,37 @@ final class TicketDesk extends Component
         return Server::query()->where('owner_id', $this->user()->id)->orderBy('name')->pluck('name', 'id')->all();
     }
 
+    /** @return array<string, list<string>> the rules for one list of screenshots */
+    private static function fileRules(string $field): array
+    {
+        return [
+            $field => ['array', 'max:'.Tickets::FILES],
+            $field.'.*' => ['file', 'image', 'mimes:'.implode(',', Tickets::FILE_TYPES), 'max:'.Tickets::FILE_KB],
+        ];
+    }
+
+    public function removeUpload(string $field, int $index): void
+    {
+        if (in_array($field, ['uploads', 'replyUploads'], true)) {
+            $files = $this->{$field};
+            unset($files[$index]);
+            $this->{$field} = array_values($files);
+        }
+    }
+
+    /** A screenshot of a message this person may see; internal notes stay with support. */
+    public function download(int $id): ?StreamedResponse
+    {
+        abort_unless($this->allowed(), 403);
+        $attachment = TicketAttachment::query()->find($id);
+        $ticket = $attachment === null ? null : $this->visible()->find($attachment->ticket_id);
+        $message = $ticket?->messages()->whereKey($attachment?->message_id)->first();
+        abort_unless($attachment !== null && $message !== null && ($this->staff() || ! $message->internal), 404);
+        abort_unless(Storage::disk('local')->exists($attachment->path), 404);
+
+        return Storage::disk('local')->download($attachment->path, $attachment->name);
+    }
+
     public function create(): void
     {
         abort_unless($this->allowed() && ! $this->staff(), 403);
@@ -191,7 +234,10 @@ final class TicketDesk extends Component
             'about' => $this->mode === 'account' && ! Settings::get('tickets_without_server')
                 ? ['required', Rule::in(array_map('strval', array_keys($this->servers())))]
                 : ['nullable', Rule::in(['', ...array_map('strval', array_keys($this->servers()))])],
+            ...self::fileRules('uploads'),
         ], [], [
+            'uploads' => __(self::T.'attachments'),
+            'uploads.*' => __(self::T.'attachments'),
             'subject' => __(self::T.'subject'),
             'message' => __(self::T.'message'),
             'category' => __(self::T.'category'),
@@ -208,8 +254,8 @@ final class TicketDesk extends Component
         if ($this->attachLog && $server !== null && ($console = Tickets::consoleLog($server, $user)) !== null) {
             $log = trim($log."\n\n".$console);
         }
-        $ticket = Tickets::open($user, $server, $this->subject, $categories === [] ? null : $this->category, $this->message, $log === '' ? null : $log, $this->priority);
-        $this->reset('subject', 'category', 'about', 'message', 'log', 'priority');
+        $ticket = Tickets::open($user, $server, $this->subject, $categories === [] ? null : $this->category, $this->message, $log === '' ? null : $log, $this->priority, array_values($this->uploads));
+        $this->reset('subject', 'category', 'about', 'message', 'log', 'priority', 'uploads');
         $this->attachLog = true;
         $this->new = false;
         $this->ticket = $ticket->id;
@@ -220,9 +266,14 @@ final class TicketDesk extends Component
     {
         $ticket = $this->current();
         abort_unless($this->allowed() && $ticket !== null, 403);
-        $this->validate(['reply' => ['required', 'string', 'max:'.Tickets::BODY]], [], ['reply' => __(self::T.'reply')]);
-        Tickets::reply($ticket, $this->user(), $this->reply, $this->staff(), $this->staff() && $this->internal);
+        $this->validate(['reply' => ['required', 'string', 'max:'.Tickets::BODY], ...self::fileRules('replyUploads')], [], [
+            'reply' => __(self::T.'reply'),
+            'replyUploads' => __(self::T.'attachments'),
+            'replyUploads.*' => __(self::T.'attachments'),
+        ]);
+        Tickets::reply($ticket, $this->user(), $this->reply, $this->staff(), $this->staff() && $this->internal, array_values($this->replyUploads));
         $this->reply = '';
+        $this->replyUploads = [];
         Notification::make()->title(__($this->staff() && $this->internal ? self::T.'note_saved' : self::T.'sent'))->success()->send();
         $this->internal = false;
     }
@@ -289,7 +340,7 @@ final class TicketDesk extends Component
         return view('simplify-hosting::livewire.ticket-desk', [
             'tickets' => $ticket === null && ! $this->new ? $this->rows() : null,
             'current' => $ticket,
-            'messages' => $ticket?->messages()->with('user')->when(! $this->staff(), fn ($query) => $query->where('internal', false))->get(),
+            'messages' => $ticket?->messages()->with(['user', 'attachments'])->when(! $this->staff(), fn ($query) => $query->where('internal', false))->get(),
             'counts' => $this->staff() ? $this->counts() : [],
             'staffNames' => $staffIds === [] ? [] : User::query()->whereIn('id', $staffIds)->orderBy('username')->pluck('username', 'id')->all(),
             'categories' => Settings::categories(),

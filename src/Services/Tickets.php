@@ -298,11 +298,12 @@ final class Tickets
     }
 
     /**
-     * In the bell, and as an app notification on phones where Simplify's push is on (Simplify's ADDONS.md, "simplify.push").
+     * In the bell, as an app notification on phones where Simplify's push is on (Simplify's ADDONS.md, "simplify.push"),
+     * and by email with the panel's mail settings while the hoster has emails on.
      *
      * @param  list<int>  $ids
      */
-    private static function tell(array $ids, string $title, Ticket $ticket, string $url): void
+    private static function tell(array $ids, string $title, Ticket $ticket, string $url, string $text): void
     {
         $users = User::query()->whereIn('id', $ids)->get();
         if ($users->isEmpty()) {

@@ -209,7 +209,7 @@ final class TicketDesk extends Component
     }
 
     /** A screenshot of a message this person may see; internal notes stay with support. */
-    public function download(int $id): ?StreamedResponse
+    public function download(int $id): StreamedResponse
     {
         abort_unless($this->allowed(), 403);
         $attachment = TicketAttachment::query()->find($id);

@@ -359,7 +359,7 @@ step('a screenshot goes with a ticket and only the right people download it', fu
         try {
             $response = Livewire::actingAs($user)->test(TicketDesk::class, ['mode' => 'account'])->instance()->download($id);
 
-            return str_contains((string) $response?->headers->get('Content-Disposition'), '.png') ? 200 : 500;
+            return str_contains((string) $response->headers->get('Content-Disposition'), '.png') ? 200 : 500;
         } catch (HttpException $e) {
             return $e->getStatusCode();
         }

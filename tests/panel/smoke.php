@@ -347,24 +347,22 @@ step('a screenshot goes with a ticket and only the right people download it', fu
     $file = TicketAttachment::query()->where('ticket_id', $ticket->id)->first();
     must($file !== null && $file->name === 'crash.png' && Storage::disk('local')->exists($file->path), 'the screenshot was not stored: '.json_encode($file));
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
-    Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)->call('download', $file->id)->assertFileDownloaded('crash.png');
-    try {
-        Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->call('download', $file->id)->assertNotFound();
-        $closed = true;
-    } catch (HttpException $e) {
-        $closed = $e->getStatusCode() === 404;
-    }
-    must($closed, 'another customer downloads the screenshot');
+    // Livewire's download assertion needs a PHPUnit run: call the action on the component itself.
+    $fetch = function (User $user, int $id): ?int {
+        try {
+            $response = Livewire::actingAs($user)->test(TicketDesk::class, ['mode' => 'account'])->instance()->download($id);
+
+            return str_contains((string) $response?->headers->get('Content-Disposition'), '.png') ? 200 : 500;
+        } catch (HttpException $e) {
+            return $e->getStatusCode();
+        }
+    };
+    must($fetch($customer, $file->id) === 200, 'the customer cannot download their screenshot');
+    must($fetch($stranger, $file->id) === 404, 'another customer downloads the screenshot');
     // A screenshot with an internal note stays with support.
     Tickets::reply($ticket, $admin, 'Smoke: our own picture', true, true, [UploadedFile::fake()->createWithContent('internal.png', $png)]);
     $note = TicketAttachment::query()->where('ticket_id', $ticket->id)->where('name', 'internal.png')->firstOrFail();
-    try {
-        Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'account'])->call('download', $note->id)->assertNotFound();
-        $hidden = true;
-    } catch (HttpException $e) {
-        $hidden = $e->getStatusCode() === 404;
-    }
-    must($hidden, 'the customer downloads a screenshot of an internal note');
+    must($fetch($customer, $note->id) === 404, 'the customer downloads a screenshot of an internal note');
 });
 step('tickets send emails, and a panel without working mail still saves the ticket', function () use ($admin, $customer) {
     Notifications::fake();

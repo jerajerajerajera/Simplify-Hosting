@@ -18,6 +18,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification as Notifications;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 use Simplify\Core\Addons\Addon;
@@ -338,10 +339,10 @@ step('a screenshot goes with a ticket and only the right people download it', fu
     // Livewire's upload testing needs a PHPUnit run: check the desk's file rules and open the ticket directly.
     // A real file on disk, so the type comes from its content and not from its name (a fake trusts the name).
     $upload = function (string $name, string $content): UploadedFile {
-        $path = tempnam(sys_get_temp_dir(), 'smoke');
-        file_put_contents($path, $content);
+        $disk = Storage::disk('local');
+        $disk->put($temp = 'smoke/'.Str::random(20), $content);
 
-        return new UploadedFile($path, $name, null, null, true);
+        return new UploadedFile($disk->path($temp), $name, null, null, true);
     };
     $rules = (new ReflectionMethod(TicketDesk::class, 'fileRules'))->invoke(null, 'uploads');
     $fails = fn (array $files) => Validator::make(['uploads' => $files], $rules)->fails();

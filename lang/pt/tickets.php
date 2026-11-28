@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'Alta',
     'setting_push' => 'Novos tickets e respostas chegam ao suporte no sino e como notificação da app nos telemóveis com o push do Simplify ativo.',
+    'attach' => 'Anexar capturas de ecrã',
+    'attach_help' => 'PNG, JPG, WebP ou GIF, até :count ficheiros de :size MB cada.',
+    'attachments' => 'Capturas de ecrã',
+    'uploading' => 'A enviar…',
+    'download' => 'Transferir',
+    'setting_email' => 'Enviar e-mails',
+    'setting_email_help' => 'Usa as definições de e-mail do painel. O suporte recebe um e-mail para novos tickets e respostas, o cliente para cada resposta. As notas internas nunca são enviadas.',
 ];

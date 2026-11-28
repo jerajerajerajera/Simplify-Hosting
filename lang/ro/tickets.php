@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normală',
     'priority_high' => 'Ridicată',
     'setting_push' => 'Tichetele și răspunsurile noi ajung la asistență în clopoțel și ca notificare de aplicație pe telefoanele cu push-ul Simplify activat.',
+    'attach' => 'Atașează capturi de ecran',
+    'attach_help' => 'PNG, JPG, WebP sau GIF, până la :count fișiere de :size MB fiecare.',
+    'attachments' => 'Capturi de ecran',
+    'uploading' => 'Se încarcă…',
+    'download' => 'Descarcă',
+    'setting_email' => 'Trimite e-mailuri',
+    'setting_email_help' => 'Folosește setările de e-mail ale panoului. Asistența primește e-mail pentru tichete și răspunsuri noi, clientul pentru fiecare răspuns. Notele interne nu se trimit niciodată.',
 ];

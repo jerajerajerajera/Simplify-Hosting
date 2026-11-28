@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normaal',
     'priority_high' => 'Hoog',
     'setting_push' => 'Nieuwe tickets en reacties komen bij support binnen in de bel, en als app-melding op telefoons waar push van Simplify aanstaat.',
+    'attach' => 'Screenshots toevoegen',
+    'attach_help' => 'PNG, JPG, WebP of GIF, tot :count bestanden van :size MB.',
+    'attachments' => 'Screenshots',
+    'uploading' => 'Uploaden…',
+    'download' => 'Downloaden',
+    'setting_email' => 'E-mails versturen',
+    'setting_email_help' => 'Gebruikt de mailinstellingen van het paneel. Support krijgt een e-mail bij nieuwe tickets en reacties, de klant bij elk antwoord. Interne notities worden nooit gemaild.',
 ];

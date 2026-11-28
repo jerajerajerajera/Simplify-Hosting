@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normálna',
     'priority_high' => 'Vysoká',
     'setting_push' => 'Nové tikety a odpovede dostane podpora do zvončeka a ako upozornenie aplikácie na telefónoch so zapnutým pushom Simplify.',
+    'attach' => 'Priložiť snímky obrazovky',
+    'attach_help' => 'PNG, JPG, WebP alebo GIF, až :count súborov po :size MB.',
+    'attachments' => 'Snímky obrazovky',
+    'uploading' => 'Nahráva sa…',
+    'download' => 'Stiahnuť',
+    'setting_email' => 'Posielať e-maily',
+    'setting_email_help' => 'Používa nastavenia pošty panelu. Podpora dostane e-mail o nových tiketoch a odpovediach, zákazník o každej odpovedi. Interné poznámky sa nikdy neposielajú.',
 ];

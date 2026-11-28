@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'Tinggi',
     'setting_push' => 'Tiket dan balasan baru sampai ke bantuan di lonceng, dan sebagai notifikasi aplikasi di ponsel yang mengaktifkan push Simplify.',
+    'attach' => 'Lampirkan tangkapan layar',
+    'attach_help' => 'PNG, JPG, WebP, atau GIF, hingga :count file masing-masing :size MB.',
+    'attachments' => 'Tangkapan layar',
+    'uploading' => 'Mengunggah…',
+    'download' => 'Unduh',
+    'setting_email' => 'Kirim email',
+    'setting_email_help' => 'Memakai pengaturan email panel. Bantuan mendapat email untuk tiket dan balasan baru, pelanggan untuk setiap jawaban. Catatan internal tidak pernah dikirim.',
 ];

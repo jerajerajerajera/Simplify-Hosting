@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normalny',
     'priority_high' => 'Wysoki',
     'setting_push' => 'Nowe zgłoszenia i odpowiedzi trafiają do pomocy w dzwonku oraz jako powiadomienie aplikacji na telefonach z włączonym pushem Simplify.',
+    'attach' => 'Dołącz zrzuty ekranu',
+    'attach_help' => 'PNG, JPG, WebP lub GIF, do :count plików po :size MB.',
+    'attachments' => 'Zrzuty ekranu',
+    'uploading' => 'Wysyłanie…',
+    'download' => 'Pobierz',
+    'setting_email' => 'Wysyłaj e-maile',
+    'setting_email_help' => 'Używa ustawień poczty panelu. Pomoc dostaje e-mail o nowych zgłoszeniach i odpowiedziach, klient o każdej odpowiedzi. Notatki wewnętrzne nigdy nie są wysyłane.',
 ];

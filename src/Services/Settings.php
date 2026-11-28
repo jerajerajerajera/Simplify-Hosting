@@ -17,13 +17,13 @@ final class Settings
 
     public const BILLING = '#^https://[^\s<>"]+$#';
 
-    public const FIELDS = ['billing_url', 'client_area_url', 'order_url', 'host_mode', 'tickets', 'tickets_without_server', 'tickets_auto_close', 'ticket_categories', 'ticket_intro'];
+    public const FIELDS = ['billing_url', 'client_area_url', 'order_url', 'host_mode', 'tickets', 'tickets_without_server', 'tickets_auto_close', 'ticket_categories', 'ticket_intro', 'tickets_email'];
 
     /** On or off, never empty. */
-    public const SWITCHES = ['host_mode', 'tickets', 'tickets_without_server', 'tickets_auto_close'];
+    public const SWITCHES = ['host_mode', 'tickets', 'tickets_without_server', 'tickets_auto_close', 'tickets_email'];
 
     /** The value of a switch before the hoster saved one. */
-    private const DEFAULTS = ['tickets_without_server' => true];
+    private const DEFAULTS = ['tickets_without_server' => true, 'tickets_email' => true];
 
     /** @var array<string, mixed>|null */
     private static ?array $row = null;

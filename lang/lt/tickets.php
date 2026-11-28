@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Įprastas',
     'priority_high' => 'Aukštas',
     'setting_push' => 'Naujos užklausos ir atsakymai pagalbą pasiekia varpelyje ir kaip programėlės pranešimas telefonuose, kuriuose įjungtas Simplify push.',
+    'attach' => 'Pridėti ekrano nuotraukas',
+    'attach_help' => 'PNG, JPG, WebP arba GIF, iki :count failų po :size MB.',
+    'attachments' => 'Ekrano nuotraukos',
+    'uploading' => 'Įkeliama…',
+    'download' => 'Atsisiųsti',
+    'setting_email' => 'Siųsti el. laiškus',
+    'setting_email_help' => 'Naudoja panelės pašto nustatymus. Pagalba gauna laišką apie naujas užklausas ir atsakymus, klientas – apie kiekvieną atsakymą. Vidinės pastabos niekada nesiunčiamos.',
 ];

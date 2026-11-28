@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Tickets: screenshots (up to three images per message, downloadable only by the customer and support), and emails for new tickets, replies and answers with the panel's mail settings (**Send emails**, on by default). A panel without working mail still saves every ticket.
+
 ## 2.0.0-beta.19
 
 - Tickets: customers ask questions from **Support** on their server or **My tickets** in the account menu, with a priority, your own categories and optionally the last 100 console lines. Support answers in **Tickets** in Admin, with internal notes, status, priority and assignment. Root admins and roles with **Ticket › Handle** handle tickets. Notifications go to the bell and, with Simplify's push, to phones. Off until you turn it on in the settings.

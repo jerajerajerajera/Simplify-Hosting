@@ -4,6 +4,7 @@
     $statusLabel = fn (string $status) => $t($status === 'answered' ? ($staff ? 'status_waiting' : 'status_answered') : 'status_'.$status);
     $statusColor = fn (string $status) => ['open' => 'info', 'answered' => $staff ? 'warning' : 'success', 'closed' => 'gray'][$status] ?? 'gray';
     $priorityLabel = fn (string $priority) => $t('priority_'.$priority);
+    $accept = 'image/png,image/jpeg,image/webp,image/gif';
     $name = fn ($user) => $user?->username ?? $t('deleted_user');
 @endphp
 <div class="sh-desk">
@@ -47,6 +48,21 @@
                             @if ($note->log)
                                 <pre class="sh-log">{{ $note->log }}</pre>
                             @endif
+                            @if ($note->attachments->isNotEmpty())
+                                <div class="sh-files">
+                                    @foreach ($note->attachments as $file)
+                                        @php($preview = \Simplify\Hosting\Services\Tickets::preview($file))
+                                        <button type="button" class="sh-file" wire:key="file-{{ $file->id }}" wire:click="download({{ $file->id }})" title="{{ $t('download') }}: {{ $file->name }}">
+                                            @if ($preview)
+                                                <img src="{{ $preview }}" alt="{{ $file->name }}" loading="lazy">
+                                            @else
+                                                <x-filament::icon icon="tabler-photo" class="sh-file-icon" />
+                                            @endif
+                                            <span>{{ $file->name }}</span>
+                                        </button>
+                                    @endforeach
+                                </div>
+                            @endif
                         </article>
                     @endforeach
 
@@ -63,6 +79,7 @@
                                 placeholder="{{ $staff ? ($internal ? $t('note_placeholder') : $t('reply_placeholder_staff')) : $t('reply_placeholder') }}"></textarea>
                         </x-filament::input.wrapper>
                         @error('reply') <p class="sh-error">{{ $message }}</p> @enderror
+                        @include('simplify-hosting::partials.ticket-uploads', ['field' => 'replyUploads', 'files' => $replyUploads, 'accept' => $accept, 't' => $t])
                         <div class="sh-row">
                             <span class="sh-hint">{{ $staff ? ($internal ? $t('note_hint') : $t('reply_hint_staff')) : $t('reply_hint') }}</span>
                             <x-filament::button type="submit" icon="tabler-send">{{ $staff && $internal ? $t('save_note') : $t('send_reply') }}</x-filament::button>
@@ -177,6 +194,9 @@
                             <div><x-filament::button color="gray" size="sm" icon="tabler-x" wire:click="$set('log', '')">{{ $t('remove') }}</x-filament::button></div>
                         </div>
                     @endif
+                    <div class="sh-field is-wide">
+                        @include('simplify-hosting::partials.ticket-uploads', ['field' => 'uploads', 'files' => $uploads, 'accept' => $accept, 't' => $t])
+                    </div>
                     @if ($canLog)
                         <label class="sh-check is-wide">
                             <x-filament::input.checkbox wire:model="attachLog" />

@@ -79,4 +79,11 @@ return [
     'priority_normal' => 'Normal',
     'priority_high' => 'Alta',
     'setting_push' => 'Los tickets y respuestas nuevos llegan al soporte en la campana y como notificación de la app en los teléfonos con el push de Simplify activado.',
+    'attach' => 'Adjuntar capturas',
+    'attach_help' => 'PNG, JPG, WebP o GIF, hasta :count archivos de :size MB cada uno.',
+    'attachments' => 'Capturas',
+    'uploading' => 'Subiendo…',
+    'download' => 'Descargar',
+    'setting_email' => 'Enviar correos',
+    'setting_email_help' => 'Usa la configuración de correo del panel. El soporte recibe un correo por cada ticket y respuesta nuevos, y el cliente por cada respuesta. Las notas internas nunca se envían.',
 ];

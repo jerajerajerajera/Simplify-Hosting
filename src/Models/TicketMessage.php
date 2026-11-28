@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Simplify\Hosting\Models;
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -21,6 +23,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $log the console lines or the explained error sent with it
  * @property Carbon|null $created_at
  * @property-read User|null $user
+ * @property-read Collection<int, TicketAttachment> $attachments
  */
 final class TicketMessage extends Model
 {
@@ -36,5 +39,11 @@ final class TicketMessage extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** @return HasMany<TicketAttachment, $this> */
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(TicketAttachment::class, 'message_id')->orderBy('id');
     }
 }

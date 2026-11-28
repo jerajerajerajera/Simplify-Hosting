@@ -17,6 +17,7 @@ use Illuminate\Foundation\Testing\Concerns\MakesHttpRequests;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification as Notifications;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 use Simplify\Core\Addons\Addon;
@@ -334,15 +335,13 @@ step('support answers, keeps a note to itself, and the customer hears of the ans
 });
 step('a screenshot goes with a ticket and only the right people download it', function () use ($admin, $customer, $stranger, $server) {
     $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==');
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
-    Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'server', 'serverId' => $server->id])
-        ->call('start')->set('subject', 'Smoke: screenshot')->set('message', 'See the picture.')->set('category', 'Technical problem')
-        ->set('attachLog', false)->set('uploads', [UploadedFile::fake()->createWithContent('not-a-picture.png', 'plain text')])
-        ->call('create')->assertHasErrors(['uploads.0']);
-    Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'server', 'serverId' => $server->id])
-        ->call('start')->set('subject', 'Smoke: screenshot')->set('message', 'See the picture.')->set('category', 'Technical problem')
-        ->set('attachLog', false)->set('uploads', [UploadedFile::fake()->createWithContent('crash.png', $png)])
-        ->call('create')->assertHasNoErrors();
+    // Livewire's upload testing needs a PHPUnit run: check the desk's file rules and open the ticket directly.
+    $rules = (new ReflectionMethod(TicketDesk::class, 'fileRules'))->invoke(null, 'uploads');
+    $fails = fn (array $files) => Validator::make(['uploads' => $files], $rules)->fails();
+    must($fails([UploadedFile::fake()->createWithContent('not-a-picture.png', 'plain text')]), 'a file that is not a picture is accepted');
+    must($fails(array_fill(0, Tickets::FILES + 1, UploadedFile::fake()->createWithContent('crash.png', $png))), 'more than '.Tickets::FILES.' files are accepted');
+    must(! $fails([UploadedFile::fake()->createWithContent('crash.png', $png)]), 'a screenshot is refused');
+    Tickets::open($customer, $server, 'Smoke: screenshot', null, 'See the picture.', null, 'normal', [UploadedFile::fake()->createWithContent('crash.png', $png)]);
     $ticket = Ticket::query()->where('subject', 'Smoke: screenshot')->latest('id')->firstOrFail();
     $file = TicketAttachment::query()->where('ticket_id', $ticket->id)->first();
     must($file !== null && $file->name === 'crash.png' && Storage::disk('local')->exists($file->path), 'the screenshot was not stored: '.json_encode($file));

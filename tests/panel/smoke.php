@@ -336,12 +336,19 @@ step('support answers, keeps a note to itself, and the customer hears of the ans
 step('a screenshot goes with a ticket and only the right people download it', function () use ($admin, $customer, $stranger, $server) {
     $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==');
     // Livewire's upload testing needs a PHPUnit run: check the desk's file rules and open the ticket directly.
+    // A real file on disk, so the type comes from its content and not from its name (a fake trusts the name).
+    $upload = function (string $name, string $content): UploadedFile {
+        $path = tempnam(sys_get_temp_dir(), 'smoke');
+        file_put_contents($path, $content);
+
+        return new UploadedFile($path, $name, null, null, true);
+    };
     $rules = (new ReflectionMethod(TicketDesk::class, 'fileRules'))->invoke(null, 'uploads');
     $fails = fn (array $files) => Validator::make(['uploads' => $files], $rules)->fails();
-    must($fails([UploadedFile::fake()->createWithContent('not-a-picture.png', 'plain text')]), 'a file that is not a picture is accepted');
-    must($fails(array_fill(0, Tickets::FILES + 1, UploadedFile::fake()->createWithContent('crash.png', $png))), 'more than '.Tickets::FILES.' files are accepted');
-    must(! $fails([UploadedFile::fake()->createWithContent('crash.png', $png)]), 'a screenshot is refused');
-    Tickets::open($customer, $server, 'Smoke: screenshot', null, 'See the picture.', null, 'normal', [UploadedFile::fake()->createWithContent('crash.png', $png)]);
+    must($fails([$upload('not-a-picture.png', 'plain text')]), 'a file that is not a picture is accepted');
+    must($fails(array_fill(0, Tickets::FILES + 1, $upload('crash.png', $png))), 'more than '.Tickets::FILES.' files are accepted');
+    must(! $fails([$upload('crash.png', $png)]), 'a screenshot is refused');
+    Tickets::open($customer, $server, 'Smoke: screenshot', null, 'See the picture.', null, 'normal', [$upload('crash.png', $png)]);
     $ticket = Ticket::query()->where('subject', 'Smoke: screenshot')->latest('id')->firstOrFail();
     $file = TicketAttachment::query()->where('ticket_id', $ticket->id)->first();
     must($file !== null && $file->name === 'crash.png' && Storage::disk('local')->exists($file->path), 'the screenshot was not stored: '.json_encode($file));
@@ -359,7 +366,7 @@ step('a screenshot goes with a ticket and only the right people download it', fu
     must($fetch($customer, $file->id) === 200, 'the customer cannot download their screenshot');
     must($fetch($stranger, $file->id) === 404, 'another customer downloads the screenshot');
     // A screenshot with an internal note stays with support.
-    Tickets::reply($ticket, $admin, 'Smoke: our own picture', true, true, [UploadedFile::fake()->createWithContent('internal.png', $png)]);
+    Tickets::reply($ticket, $admin, 'Smoke: our own picture', true, true, [$upload('internal.png', $png)]);
     $note = TicketAttachment::query()->where('ticket_id', $ticket->id)->where('name', 'internal.png')->firstOrFail();
     must($fetch($customer, $note->id) === 404, 'the customer downloads a screenshot of an internal note');
 });

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-beta.20
+
 - Tickets: screenshots (up to three images per message, downloadable only by the customer and support), and emails for new tickets, replies and answers with the panel's mail settings (**Send emails**, on by default). A panel without working mail still saves every ticket.
 
 ## 2.0.0-beta.19

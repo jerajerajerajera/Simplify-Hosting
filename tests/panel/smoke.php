@@ -15,6 +15,7 @@ use Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithSession;
 use Illuminate\Foundation\Testing\Concerns\MakesHttpRequests;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Mail\Markdown;
 use Illuminate\Support\Facades\Notification as Notifications;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -379,6 +380,14 @@ step('tickets send emails, and a panel without working mail still saves the tick
     Notifications::assertNotSentTo($customer, TicketMail::class);
     Tickets::reply($ticket, $admin, 'Smoke: yes', true);
     Notifications::assertSentTo($customer, TicketMail::class);
+    // HO-B3: the text is the writer's own. The email shows it as typed: never a link or a picture of the writer's making.
+    $typed = 'See ![pixel](https://evil.example/p.png) and [reset your password](https://evil.example/login) *now* <b>x</b> & 1. done';
+    $mail = (new TicketMail($ticket, 'Smoke headline', "  $typed\n# second line  ", 'https://panel.example/ticket'))->toMail($admin);
+    $html = (string) $mail->render();
+    must(! str_contains($html, 'src="https://evil.example') && ! str_contains($html, 'href="https://evil.example'), 'the writer\'s text makes a picture or a link in the email');
+    must(str_contains(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5), $typed.' # second line'), 'the email does not show the text as it was typed');
+    $plain = (string) app(Markdown::class)->renderText('notifications::email', $mail->data());
+    must(str_contains($plain, $typed.' # second line'), 'the plain-text part of the email does not show the text as it was typed');
     Settings::save(['tickets_email' => false]);
     Settings::flush();
     $quiet = Tickets::open($customer, null, 'Smoke: no email', null, 'Quiet please.');

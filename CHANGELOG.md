@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: the email about a ticket or a reply showed the writer's text as Markdown, so `[text](address)` became a link and `![](address)` a picture from another site. The email now shows the text exactly as it was typed.
+
 ## 2.0.0-beta.20
 
 - Tickets: screenshots (up to three images per message, downloadable only by the customer and support), and emails for new tickets, replies and answers with the panel's mail settings (**Send emails**, on by default). A panel without working mail still saves every ticket.

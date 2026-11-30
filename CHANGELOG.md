@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Cleaned up: Hosting now uses only Simplify's public add-on API. Admins of a panel with more than one node still start on Pelican's Health page once per session with host mode on; an admin who may not open Health starts on the Admin page. A check guards that Hosting names no internal class of Simplify.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.

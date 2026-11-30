@@ -38,7 +38,7 @@ final class HostingServiceProvider extends ServiceProvider
             Role::registerCustomModelIcon('ticket', 'tabler-lifebuoy');
         }
         // With Simplify the link sits in the server page's ⋯ menu (HostingAddon::serverLinks); without it on the console.
-        if (class_exists('Simplify\Core\SimplifyPlugin')) {
+        if (class_exists('Simplify\Core\Addons\Addon')) {
             return;
         }
         Console::registerCustomHeaderActions(HeaderActionPosition::Before, Action::make('simplify-hosting-billing')

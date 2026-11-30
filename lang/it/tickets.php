@@ -25,6 +25,7 @@ return [
     'send' => 'Invia',
     'sent' => 'Inviato',
     'too_many' => 'Hai già :count ticket aperti. Chiudine uno prima di aprirne un altro.',
+    'too_fast' => 'Stai inviando messaggi molto velocemente. Riprova tra qualche minuto.',
     'back' => 'Indietro',
     'close' => 'Chiudi ticket',
     'open_server' => 'Apri server',

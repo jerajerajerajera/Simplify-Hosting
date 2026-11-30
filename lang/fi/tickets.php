@@ -25,6 +25,7 @@ return [
     'send' => 'Lähetä',
     'sent' => 'Lähetetty',
     'too_many' => 'Sinulla on jo :count avointa tikettiä. Sulje yksi ennen kuin avaat uuden.',
+    'too_fast' => 'Lähetät viestejä hyvin nopeasti. Yritä uudelleen muutaman minuutin kuluttua.',
     'back' => 'Takaisin',
     'close' => 'Sulje tiketti',
     'open_server' => 'Avaa palvelin',

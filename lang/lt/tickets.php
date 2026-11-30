@@ -25,6 +25,7 @@ return [
     'send' => 'Siųsti',
     'sent' => 'Išsiųsta',
     'too_many' => 'Jau turite :count atviras užklausas. Uždarykite vieną prieš atidarydami naują.',
+    'too_fast' => 'Siunčiate žinutes labai greitai. Bandykite dar kartą po kelių minučių.',
     'back' => 'Atgal',
     'close' => 'Uždaryti užklausą',
     'open_server' => 'Atidaryti serverį',

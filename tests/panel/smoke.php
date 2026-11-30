@@ -34,6 +34,7 @@ use Simplify\Hosting\Livewire\HostingSettingsForm;
 use Simplify\Hosting\Livewire\TicketDesk;
 use Simplify\Hosting\Models\Ticket;
 use Simplify\Hosting\Models\TicketAttachment;
+use Simplify\Hosting\Models\TicketMessage;
 use Simplify\Hosting\Notifications\TicketMail;
 use Simplify\Hosting\Services\BillingSystems;
 use Simplify\Hosting\Services\Settings;
@@ -426,6 +427,42 @@ step('another add-on starts a ticket with its text filled in (Explain)', functio
     Livewire::actingAs($customer)->withQueryParams(['new' => 1])->test(TicketDesk::class, ['mode' => 'server', 'serverId' => $server->id])
         ->assertSet('subject', 'Smoke: explained error')->assertSet('log', 'Error: the port is in use');
     must(Tickets::takeDraft() === null, 'the draft is used more than once');
+});
+// Last: the customer of this step may not write again for ten minutes.
+step('a customer writes at most ten messages in ten minutes, new tickets and replies together; support is not held back', function () use ($admin, $stranger) {
+    $tooFast = 'You are sending messages very fast. Try again in a few minutes.';
+    // On a panel where this smoke ran before (CI runs the previous release's smoke after this one): as an hour later.
+    TicketMessage::query()->where('user_id', $stranger->id)->update(['created_at' => now()->subHour()]);
+    $before = TicketMessage::query()->where('user_id', $stranger->id)->count();
+    $written = fn (): int => TicketMessage::query()->where('user_id', $stranger->id)->count() - $before;
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    $desk = Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])
+        ->call('start')->set('subject', 'Smoke: fast')->set('message', 'Message 1')->set('category', 'Technical problem')->call('create')->assertHasNoErrors();
+    $ticket = Ticket::query()->where('subject', 'Smoke: fast')->latest('id')->firstOrFail();
+    for ($i = 2; $i <= 10; $i++) {
+        $desk->set('reply', 'Message '.$i)->call('send')->assertHasNoErrors();
+    }
+    must($written() === 10, 'ten messages were not all saved: '.$written());
+    // The eleventh, as a reply and as a new ticket: not saved, and the customer reads why.
+    $desk->set('reply', 'Message 11')->call('send')->assertHasErrors(['reply']);
+    must($desk->errors()->first('reply') === $tooFast, 'the reply says: '.$desk->errors()->first('reply'));
+    $new = Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])
+        ->call('start')->set('subject', 'Smoke: faster')->set('message', 'Message 11')->set('category', 'Technical problem')->call('create')->assertHasErrors(['message']);
+    must($new->errors()->first('message') === $tooFast, 'the new ticket says: '.$new->errors()->first('message'));
+    must($written() === 10 && Ticket::query()->where('subject', 'Smoke: faster')->doesntExist(), 'the eleventh message was saved: '.$written());
+    // Support answers as often as it needs to.
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $support = Livewire::actingAs($admin)->test(TicketDesk::class, ['mode' => 'staff'])->call('show', $ticket->id);
+    for ($i = 1; $i <= 11; $i++) {
+        $support->set('reply', 'Answer '.$i)->call('send')->assertHasNoErrors();
+    }
+    must(TicketMessage::query()->where('ticket_id', $ticket->id)->where('staff', true)->count() === 11, 'support was held back');
+    // Ten minutes after the first message there is room for one again.
+    TicketMessage::query()->where('user_id', $stranger->id)->where('body', 'Message 1')->update(['created_at' => now()->subMinutes(11)]);
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)
+        ->set('reply', 'Message 11')->call('send')->assertHasNoErrors();
+    must($written() === 11, 'the customer cannot write again after ten minutes: '.$written());
 });
 
 echo $failed ? "Some steps failed\n" : "All steps passed\n";

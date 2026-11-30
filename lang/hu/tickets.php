@@ -25,6 +25,7 @@ return [
     'send' => 'Küldés',
     'sent' => 'Elküldve',
     'too_many' => 'Már :count nyitott jegyed van. Zárj le egyet, mielőtt újat nyitsz.',
+    'too_fast' => 'Nagyon gyorsan küldesz üzeneteket. Próbáld újra néhány perc múlva.',
     'back' => 'Vissza',
     'close' => 'Jegy lezárása',
     'open_server' => 'Szerver megnyitása',

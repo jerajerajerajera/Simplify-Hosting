@@ -25,6 +25,7 @@ return [
     'send' => 'Trimite',
     'sent' => 'Trimis',
     'too_many' => 'Ai deja :count tichete deschise. Închide unul înainte să deschizi altul.',
+    'too_fast' => 'Trimiți mesaje foarte repede. Încearcă din nou peste câteva minute.',
     'back' => 'Înapoi',
     'close' => 'Închide tichetul',
     'open_server' => 'Deschide serverul',

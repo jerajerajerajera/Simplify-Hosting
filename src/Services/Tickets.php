@@ -54,6 +54,11 @@ final class Tickets
     /** A customer has at most this many tickets open at once. */
     public const OPEN_LIMIT = 10;
 
+    /** A customer writes at most this many messages in MESSAGE_MINUTES, new tickets and replies together. */
+    public const MESSAGE_LIMIT = 10;
+
+    public const MESSAGE_MINUTES = 10;
+
     private const DRAFT = 'simplify-hosting.ticket-draft';
 
     private const T = 'simplify-hosting::tickets.';
@@ -92,6 +97,16 @@ final class Tickets
     public static function customerSees(User $user, Ticket $ticket): bool
     {
         return self::ofCustomer($user)->whereKey($ticket->id)->exists();
+    }
+
+    /**
+     * Whether this person wrote as many messages as a customer may in the last minutes. Every message is saved with up
+     * to three screenshots and tells support, by email too. What support writes does not count.
+     */
+    public static function tooFast(User $user): bool
+    {
+        return TicketMessage::query()->where('user_id', $user->id)->where('staff', false)
+            ->where('created_at', '>', now()->subMinutes(self::MESSAGE_MINUTES))->count() >= self::MESSAGE_LIMIT;
     }
 
     /**

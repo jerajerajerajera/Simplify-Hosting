@@ -25,6 +25,7 @@ return [
     'send' => 'Odoslať',
     'sent' => 'Odoslané',
     'too_many' => 'Už máte :count otvorených tiketov. Skôr než otvoríte ďalší, jeden zatvorte.',
+    'too_fast' => 'Posielate správy veľmi rýchlo. Skúste to znova o pár minút.',
     'back' => 'Späť',
     'close' => 'Zatvoriť tiket',
     'open_server' => 'Otvoriť server',

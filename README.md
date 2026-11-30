@@ -49,7 +49,9 @@ Turn on **Let customers open tickets** in the settings. Customers then get **Sup
 categories, optionally the server's last 100 console lines, and up to three screenshots (PNG, JPG, WebP or
 GIF, 5 MB each). Screenshots stay on the panel's private disk: only the customer and support can download them, and a
 screenshot with an internal note only support. Tickets without a server (billing, general questions)
-are allowed unless you turn that off.
+are allowed unless you turn that off. A customer has at most ten tickets open at once and writes at most ten messages
+in ten minutes, new tickets and replies together; after that the form says "You are sending messages very fast. Try
+again in a few minutes." Support is not limited.
 
 Support works in **Tickets** under **Simplify** in Admin: filter by Open, Waiting for customer, Closed or Assigned to
 me, answer the customer or write an internal note the customer never sees, and set the status, priority and who

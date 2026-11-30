@@ -25,6 +25,7 @@ return [
     'send' => 'Wyślij',
     'sent' => 'Wysłano',
     'too_many' => 'Masz już :count otwartych zgłoszeń. Zamknij jedno, zanim otworzysz kolejne.',
+    'too_fast' => 'Wysyłasz wiadomości bardzo szybko. Spróbuj ponownie za kilka minut.',
     'back' => 'Wstecz',
     'close' => 'Zamknij zgłoszenie',
     'open_server' => 'Otwórz serwer',

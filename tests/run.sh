@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 find src tests resources lang database -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
 php tests/lang.php
+php tests/koppelingen.php
 php tests/core-api.php
 python3 tests/hub-check.py
 # What a download of the repository holds (the Hub's zip): every file the plugin runs on, nothing of the tests or docs.

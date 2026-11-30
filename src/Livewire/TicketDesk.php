@@ -244,6 +244,11 @@ final class TicketDesk extends Component
             'priority' => __(self::T.'priority'),
             'about' => __(self::T.'server'),
         ]);
+        if (Tickets::tooFast($user)) {
+            $this->addError('message', __(self::T.'too_fast'));
+
+            return;
+        }
         if (Tickets::ofCustomer($user)->where('user_id', $user->id)->where('status', '!=', Ticket::CLOSED)->count() >= Tickets::OPEN_LIMIT) {
             $this->addError('subject', __(self::T.'too_many', ['count' => Tickets::OPEN_LIMIT]));
 
@@ -271,6 +276,11 @@ final class TicketDesk extends Component
             'replyUploads' => __(self::T.'attachments'),
             'replyUploads.*' => __(self::T.'attachments'),
         ]);
+        if (! $this->staff() && Tickets::tooFast($this->user())) {
+            $this->addError('reply', __(self::T.'too_fast'));
+
+            return;
+        }
         Tickets::reply($ticket, $this->user(), $this->reply, $this->staff(), $this->staff() && $this->internal, array_values($this->replyUploads));
         $this->reply = '';
         $this->replyUploads = [];

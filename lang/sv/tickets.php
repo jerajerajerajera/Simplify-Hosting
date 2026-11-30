@@ -25,6 +25,7 @@ return [
     'send' => 'Skicka',
     'sent' => 'Skickat',
     'too_many' => 'Du har redan :count öppna ärenden. Stäng ett innan du öppnar ett nytt.',
+    'too_fast' => 'Du skickar meddelanden väldigt snabbt. Försök igen om några minuter.',
     'back' => 'Tillbaka',
     'close' => 'Stäng ärende',
     'open_server' => 'Öppna server',

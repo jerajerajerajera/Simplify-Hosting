@@ -25,6 +25,7 @@ return [
     'send' => 'Send',
     'sent' => 'Sent',
     'too_many' => 'You already have :count open tickets. Close one before you open another.',
+    'too_fast' => 'You are sending messages very fast. Try again in a few minutes.',
     'back' => 'Back',
     'close' => 'Close ticket',
     'open_server' => 'Open server',

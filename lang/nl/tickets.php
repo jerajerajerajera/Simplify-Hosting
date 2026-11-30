@@ -25,6 +25,7 @@ return [
     'send' => 'Versturen',
     'sent' => 'Verstuurd',
     'too_many' => 'Je hebt al :count open tickets. Sluit er een voordat je een nieuwe opent.',
+    'too_fast' => 'Je stuurt heel snel berichten. Probeer het over een paar minuten opnieuw.',
     'back' => 'Terug',
     'close' => 'Ticket sluiten',
     'open_server' => 'Server openen',

@@ -25,6 +25,7 @@ return [
     'send' => 'Send',
     'sent' => 'Sendt',
     'too_many' => 'Du har allerede :count åpne saker. Lukk en før du åpner en ny.',
+    'too_fast' => 'Du sender meldinger veldig raskt. Prøv igjen om noen minutter.',
     'back' => 'Tilbake',
     'close' => 'Lukk sak',
     'open_server' => 'Åpne server',

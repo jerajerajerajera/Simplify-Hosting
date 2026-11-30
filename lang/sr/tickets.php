@@ -25,6 +25,7 @@ return [
     'send' => 'Pošalji',
     'sent' => 'Poslato',
     'too_many' => 'Već imate :count otvorenih tiketa. Zatvorite jedan pre nego što otvorite novi.',
+    'too_fast' => 'Šaljete poruke veoma brzo. Pokušajte ponovo za nekoliko minuta.',
     'back' => 'Nazad',
     'close' => 'Zatvori tiket',
     'open_server' => 'Otvori server',

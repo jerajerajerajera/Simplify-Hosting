@@ -25,6 +25,7 @@ return [
     'send' => 'Gửi',
     'sent' => 'Đã gửi',
     'too_many' => 'Bạn đã có :count phiếu đang mở. Hãy đóng một phiếu trước khi mở phiếu mới.',
+    'too_fast' => 'Bạn đang gửi tin nhắn rất nhanh. Hãy thử lại sau vài phút.',
     'back' => 'Quay lại',
     'close' => 'Đóng phiếu',
     'open_server' => 'Mở máy chủ',

@@ -25,6 +25,7 @@ return [
     'send' => 'Gönder',
     'sent' => 'Gönderildi',
     'too_many' => 'Zaten :count açık talebin var. Yenisini açmadan önce birini kapat.',
+    'too_fast' => 'Çok hızlı mesaj gönderiyorsun. Birkaç dakika sonra tekrar dene.',
     'back' => 'Geri',
     'close' => 'Talebi kapat',
     'open_server' => 'Sunucuyu aç',

@@ -25,6 +25,7 @@ return [
     'send' => 'Kirim',
     'sent' => 'Terkirim',
     'too_many' => 'Anda sudah punya :count tiket terbuka. Tutup satu sebelum membuka yang baru.',
+    'too_fast' => 'Anda mengirim pesan sangat cepat. Coba lagi dalam beberapa menit.',
     'back' => 'Kembali',
     'close' => 'Tutup tiket',
     'open_server' => 'Buka server',

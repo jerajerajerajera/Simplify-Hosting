@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Tickets: a customer writes at most ten messages in ten minutes, new tickets and replies together. After that the form says "You are sending messages very fast. Try again in a few minutes." Before, one customer could send tickets and replies without end, each with three screenshots and an email to support. Support is not limited.
 - Fixed: the email about a ticket or a reply showed the writer's text as Markdown, so `[text](address)` became a link and `![](address)` a picture from another site. The email now shows the text exactly as it was typed.
 
 ## 2.0.0-beta.20

@@ -25,6 +25,7 @@ return [
     'send' => 'Send',
     'sent' => 'Sendt',
     'too_many' => 'Du har allerede :count åbne tickets. Luk en, før du åbner en ny.',
+    'too_fast' => 'Du sender beskeder meget hurtigt. Prøv igen om et par minutter.',
     'back' => 'Tilbage',
     'close' => 'Luk ticket',
     'open_server' => 'Åbn server',

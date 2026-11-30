@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Simplify\Hosting;
 
+use App\Filament\Admin\Pages\Health;
 use App\Models\Node;
 use App\Models\Server;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\Button;
 use Simplify\Core\Filament\Admin\Pages\Settings as SimplifySettings;
-use Simplify\Core\Overview\AdminTree;
 use Simplify\Hosting\Filament\Admin\Pages\HostingSettings;
 use Simplify\Hosting\Filament\App\Pages\MyTickets;
 use Simplify\Hosting\Livewire\HostingSettingsForm;
@@ -106,19 +107,13 @@ final class HostingAddon extends Addon
      */
     public function startUrl(User $user): ?string
     {
-        if (! $user->isAdmin() || ! Settings::get('host_mode') || ! class_exists(AdminTree::class)
-            || session()->get('simplify-hosting.started') || Node::query()->count() < 2) {
+        if (! $user->isAdmin() || ! Settings::get('host_mode') || session()->get('simplify-hosting.started') || Node::query()->count() < 2) {
             return null;
         }
         session()->put('simplify-hosting.started', true);
-        $sections = AdminTree::build();
-        foreach ($sections as $section) {
-            if ($section['key'] === 'health') {
-                return $section['pages'][0]['url'];
-            }
-        }
 
-        return $sections[0]['pages'][0]['url'] ?? null;
+        // Pelican's own Health page, or the Admin page's start for an admin who may not open it.
+        return Health::canAccess() ? Health::getUrl(panel: 'admin') : Filament::getPanel('admin')->getUrl();
     }
 
     /** In Simplify's setup (Simplify 1.3+, add-on API 3): the hoster's links and the host mode default. */

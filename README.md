@@ -9,6 +9,40 @@ tickets, and admins of a large panel start on Simplify's Admin page.
 It works on its own. With [Simplify](https://github.com/jerajerajerajera/Simplify) installed, the links also show
 inside Simplify and it shows up in Simplify's add-on list.
 
+## Highlights
+
+- Links to your billing system for customers: upgrade a server, pay an invoice, the client area and your order page.
+- Tickets: customers ask questions per server, support answers in the panel, with notes, statuses and email.
+- Ready-made links for WHMCS, Paymenter and Blesta.
+- Admins of a large panel start on Simplify's Admin page.
+
+## All features
+
+### Billing links
+
+- Pick WHMCS, Paymenter or Blesta and enter its address: the links are filled in for you, or fill them in yourself.
+- "Upgrade this server" on each server (in the ⋯ menu with Simplify), with the server's own `{uuid}` or
+  `{external_id}` in the link.
+- "Pay invoice" on a suspended server, also on its card.
+- "Client area" in the account menu, and with Simplify a greeting above a customer's servers with the client area and
+  "Order a server".
+
+### Tickets
+
+- Customers get Support in each server's menu and My tickets in the account menu. A ticket has a subject, a priority,
+  one of your categories, optionally the server's last console lines, and up to three screenshots.
+- Support works in Admin › Tickets: filters, replies, internal notes the customer never sees, status, priority and who
+  handles it. Roles with Ticket › Handle can do it too.
+- New tickets and replies in the bell, as an app notification and by email; optionally tickets that wait a week for
+  the customer close by themselves.
+- Limits against floods for customers, private screenshots, and with Simplify Explain a ticket that starts with the
+  explanation filled in.
+
+### For large panels
+
+- Start admins on the Admin page: admins of a panel with more than one node start on Simplify's Admin page (Health),
+  once per session.
+
 ## Setup
 
 1. Install the plugin from the Pelican Hub.

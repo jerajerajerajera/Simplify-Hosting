@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
 - For developers: the list of connections between Simplify's plugins (`docs/koppelingen.md`) and its check are in this repository too. Nothing looks or works different.
 
 - Cleaned up: Hosting now uses only Simplify's public add-on API. Admins of a panel with more than one node still start on Pelican's Health page once per session with host mode on; an admin who may not open Health starts on the Admin page. A check guards that Hosting names no internal class of Simplify.

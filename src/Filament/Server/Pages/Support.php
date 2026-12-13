@@ -28,7 +28,7 @@ final class Support extends Page
 
     public static function getNavigationLabel(): string
     {
-        return __('simplify-hosting::tickets.support');
+        return __('simplify-hosting::tickets.server_menu');
     }
 
     /** How many tickets of this server have an answer the customer has not read. */
@@ -46,7 +46,7 @@ final class Support extends Page
 
     public function getTitle(): string
     {
-        return __('simplify-hosting::tickets.support');
+        return __('simplify-hosting::tickets.server_menu');
     }
 
     public function mount(): void

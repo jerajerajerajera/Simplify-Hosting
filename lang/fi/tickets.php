@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Tuki',
+    'server_menu' => 'Tiketit',
     'title_server' => 'Tämän palvelimen tiketit',
     'title_account' => 'Omat tiketit',
     'title_staff' => 'Tiketit',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Peruuta',
     'send' => 'Lähetä',
     'sent' => 'Lähetetty',
+    'ticket_saved' => 'Tiketti tallennettu',
     'too_many' => 'Sinulla on jo :count avointa tikettiä. Sulje yksi ennen kuin avaat uuden.',
     'too_fast' => 'Lähetät viestejä hyvin nopeasti. Yritä uudelleen muutaman minuutin kuluttua.',
     'back' => 'Takaisin',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Tuki vastasi tikettiin #:id',
     'settings_help' => 'Asiakkaat kysyvät palvelimeltaan tai tilivalikostaan. Root adminit vastaavat, ja niin vastaa myös jokainen rooli, jolla on Ticket › Handle kohdassa People › Roles.',
     'setting_on' => 'Anna asiakkaiden avata tikettejä',
-    'setting_on_help' => 'Näyttää Tuen palvelinsivuilla ja Omat tiketit tilivalikossa.',
+    'setting_on_help' => 'Näyttää Tiketit palvelinsivuilla ja Omat tiketit tilivalikossa.',
     'setting_without_server' => 'Salli tiketit ilman palvelinta',
     'setting_without_server_help' => 'Laskutukseen ja yleisiin kysymyksiin, kohdasta Omat tiketit.',
     'setting_auto_close' => 'Sulje tiketit 7 päivän jälkeen, jos asiakas ei vastaa',

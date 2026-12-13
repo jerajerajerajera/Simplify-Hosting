@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Podrška',
+    'server_menu' => 'Tiketi',
     'title_server' => 'Tiketi za ovaj server',
     'title_account' => 'Moji tiketi',
     'title_staff' => 'Tiketi',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Otkaži',
     'send' => 'Pošalji',
     'sent' => 'Poslato',
+    'ticket_saved' => 'Тикет је сачуван',
     'too_many' => 'Već imate :count otvorenih tiketa. Zatvorite jedan pre nego što otvorite novi.',
     'too_fast' => 'Šaljete poruke veoma brzo. Pokušajte ponovo za nekoliko minuta.',
     'back' => 'Nazad',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Podrška je odgovorila na tiket #:id',
     'settings_help' => 'Klijenti postavljaju pitanja sa svog servera ili iz menija naloga. Odgovaraju root admini i svaka uloga sa Ticket › Handle u People › Roles.',
     'setting_on' => 'Dozvoli klijentima da otvaraju tikete',
-    'setting_on_help' => 'Prikazuje Podršku na stranicama servera i Moje tikete u meniju naloga.',
+    'setting_on_help' => 'Prikazuje Tikete na stranicama servera i Moje tikete u meniju naloga.',
     'setting_without_server' => 'Dozvoli tikete bez servera',
     'setting_without_server_help' => 'Za naplatu i opšta pitanja, iz Mojih tiketa.',
     'setting_auto_close' => 'Zatvori tikete posle 7 dana bez odgovora klijenta',

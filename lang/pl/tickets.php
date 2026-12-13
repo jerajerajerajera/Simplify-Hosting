@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Pomoc',
+    'server_menu' => 'Zgłoszenia',
     'title_server' => 'Zgłoszenia tego serwera',
     'title_account' => 'Moje zgłoszenia',
     'title_staff' => 'Zgłoszenia',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Anuluj',
     'send' => 'Wyślij',
     'sent' => 'Wysłano',
+    'ticket_saved' => 'Zgłoszenie zapisane',
     'too_many' => 'Masz już :count otwartych zgłoszeń. Zamknij jedno, zanim otworzysz kolejne.',
     'too_fast' => 'Wysyłasz wiadomości bardzo szybko. Spróbuj ponownie za kilka minut.',
     'back' => 'Wstecz',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Pomoc odpowiedziała na zgłoszenie #:id',
     'settings_help' => 'Klienci pytają ze swojego serwera lub menu konta. Odpowiadają root admini oraz każda rola z Ticket › Handle w People › Roles.',
     'setting_on' => 'Pozwól klientom otwierać zgłoszenia',
-    'setting_on_help' => 'Pokazuje Pomoc na stronach serwerów i Moje zgłoszenia w menu konta.',
+    'setting_on_help' => 'Pokazuje Zgłoszenia na stronach serwerów i Moje zgłoszenia w menu konta.',
     'setting_without_server' => 'Zezwalaj na zgłoszenia bez serwera',
     'setting_without_server_help' => 'Dla płatności i ogólnych pytań, z Moich zgłoszeń.',
     'setting_auto_close' => 'Zamykaj zgłoszenia po 7 dniach bez odpowiedzi klienta',

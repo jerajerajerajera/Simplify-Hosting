@@ -2,6 +2,7 @@
 
 return [
     'support' => '支援',
+    'server_menu' => '工單',
     'title_server' => '此伺服器的工單',
     'title_account' => '我的工單',
     'title_staff' => '工單',
@@ -24,6 +25,7 @@ return [
     'cancel' => '取消',
     'send' => '傳送',
     'sent' => '已傳送',
+    'ticket_saved' => '工單已儲存',
     'too_many' => '你已有 :count 個未關閉的工單。請先關閉一個再新增。',
     'too_fast' => '你傳送訊息的速度太快了。請過幾分鐘再試。',
     'back' => '返回',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => '支援人員已回覆工單 #:id',
     'settings_help' => '客戶從伺服器或帳戶選單提問。root admin 以及在 People › Roles 中擁有 Ticket › Handle 權限的每個角色都會回覆。',
     'setting_on' => '允許客戶提交工單',
-    'setting_on_help' => '在伺服器頁面顯示支援，在帳戶選單顯示我的工單。',
+    'setting_on_help' => '在伺服器頁面顯示工單，在帳戶選單顯示我的工單。',
     'setting_without_server' => '允許不關聯伺服器的工單',
     'setting_without_server_help' => '用於帳單和一般問題，從我的工單提交。',
     'setting_auto_close' => '客戶 7 天未回覆時關閉工單',

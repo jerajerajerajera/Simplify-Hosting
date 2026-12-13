@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Podpora',
+    'server_menu' => 'Tikety',
     'title_server' => 'Tikety tohoto serveru',
     'title_account' => 'Moje tikety',
     'title_staff' => 'Tikety',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Zrušit',
     'send' => 'Odeslat',
     'sent' => 'Odesláno',
+    'ticket_saved' => 'Tiket uložen',
     'too_many' => 'Už máte :count otevřených tiketů. Než otevřete další, jeden zavřete.',
     'too_fast' => 'Posíláte zprávy velmi rychle. Zkuste to znovu za pár minut.',
     'back' => 'Zpět',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Podpora odpověděla na tiket #:id',
     'settings_help' => 'Zákazníci se ptají ze svého serveru nebo z nabídky účtu. Odpovídají root admini a každá role s Ticket › Handle v People › Roles.',
     'setting_on' => 'Povolit zákazníkům otevírat tikety',
-    'setting_on_help' => 'Zobrazí Podporu na stránkách serverů a Moje tikety v nabídce účtu.',
+    'setting_on_help' => 'Zobrazí Tikety na stránkách serverů a Moje tikety v nabídce účtu.',
     'setting_without_server' => 'Povolit tikety bez serveru',
     'setting_without_server_help' => 'Pro fakturaci a obecné otázky, z Mých tiketů.',
     'setting_auto_close' => 'Zavřít tikety po 7 dnech bez odpovědi zákazníka',

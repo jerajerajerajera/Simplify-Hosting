@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Support',
+    'server_menu' => 'Tickets',
     'title_server' => 'Tickets voor deze server',
     'title_account' => 'Mijn tickets',
     'title_staff' => 'Tickets',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Annuleren',
     'send' => 'Versturen',
     'sent' => 'Verstuurd',
+    'ticket_saved' => 'Ticket opgeslagen',
     'too_many' => 'Je hebt al :count open tickets. Sluit er een voordat je een nieuwe opent.',
     'too_fast' => 'Je stuurt heel snel berichten. Probeer het over een paar minuten opnieuw.',
     'back' => 'Terug',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Support heeft ticket #:id beantwoord',
     'settings_help' => 'Klanten stellen vragen vanuit hun server of accountmenu. Root-admins beantwoorden ze, en ook elke rol met Ticket › Handle onder People › Roles.',
     'setting_on' => 'Laat klanten tickets openen',
-    'setting_on_help' => 'Toont Support op serverpagina\'s en Mijn tickets in het accountmenu.',
+    'setting_on_help' => 'Toont Tickets op serverpagina\'s en Mijn tickets in het accountmenu.',
     'setting_without_server' => 'Sta tickets zonder server toe',
     'setting_without_server_help' => 'Voor facturen en algemene vragen, vanuit Mijn tickets.',
     'setting_auto_close' => 'Sluit tickets na 7 dagen zonder reactie van de klant',

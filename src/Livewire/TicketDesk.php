@@ -80,6 +80,14 @@ final class TicketDesk extends Component
 
     public bool $internal = false;
 
+    /**
+     * Status, priority and assignee of the open ticket, for support: changed in the side panel and stored with Save,
+     * never by themselves (P-38; stable check 13-12).
+     *
+     * @var array{status: string, priority: string, assigned: string}
+     */
+    public array $side = ['status' => '', 'priority' => '', 'assigned' => ''];
+
     public function mount(string $mode, ?int $serverId = null): void
     {
         abort_unless(in_array($mode, ['server', 'account', 'staff'], true), 404);
@@ -161,6 +169,7 @@ final class TicketDesk extends Component
         $this->new = false;
         $this->reply = '';
         $this->internal = false;
+        $this->fillSide($ticket);
         $ticket->forceFill($this->staff() ? ['staff_unread' => false] : ['customer_unread' => false])->save();
     }
 
@@ -184,10 +193,10 @@ final class TicketDesk extends Component
         $this->ticket = null;
     }
 
-    /** @return array<int, string> the customer's own servers, for a ticket from My tickets */
+    /** @return array<int, string> the servers this person may open a ticket about from My tickets: their own and those they are a subuser of */
     public function servers(): array
     {
-        return Server::query()->where('owner_id', $this->user()->id)->orderBy('name')->pluck('name', 'id')->all();
+        return Tickets::serversOf($this->user())->orderBy('name')->pluck('name', 'id')->all();
     }
 
     /** @return array<string, list<string>> the rules for one list of screenshots */
@@ -254,7 +263,7 @@ final class TicketDesk extends Component
 
             return;
         }
-        $server = $this->mode === 'server' ? $this->server() : ($this->about === '' ? null : Server::query()->where('owner_id', $user->id)->find((int) $this->about));
+        $server = $this->mode === 'server' ? $this->server() : ($this->about === '' ? null : Tickets::serversOf($user)->find((int) $this->about));
         $log = trim($this->log);
         if ($this->attachLog && $server !== null && ($console = Tickets::consoleLog($server, $user)) !== null) {
             $log = trim($log."\n\n".$console);
@@ -281,7 +290,9 @@ final class TicketDesk extends Component
 
             return;
         }
+        $before = self::sideOf($ticket);
         Tickets::reply($ticket, $this->user(), $this->reply, $this->staff(), $this->staff() && $this->internal, array_values($this->replyUploads));
+        $this->fillSide($ticket->refresh(), $before);
         $this->reply = '';
         $this->replyUploads = [];
         Notification::make()->title(__($this->staff() && $this->internal ? self::T.'note_saved' : self::T.'sent'))->success()->send();
@@ -292,28 +303,54 @@ final class TicketDesk extends Component
     {
         $ticket = $this->current();
         abort_unless($this->allowed() && $ticket !== null, 403);
+        $before = self::sideOf($ticket);
         Tickets::setStatus($ticket, Ticket::CLOSED);
+        $this->fillSide($ticket->refresh(), $before);
     }
 
-    public function status(string $status): void
+    /** Save in the ticket's title bar, and Simplify's Save for unsaved changes: status, priority and assignee at once. */
+    public function saveSide(): void
     {
         $ticket = $this->current();
         abort_unless($this->staff() && $this->allowed() && $ticket !== null, 403);
-        Tickets::setStatus($ticket, $status);
+        $this->validate([
+            'side.status' => ['required', Rule::in(Ticket::STATUSES)],
+            'side.priority' => ['required', Rule::in(Ticket::PRIORITIES)],
+            'side.assigned' => ['nullable', Rule::in(['', ...array_map('strval', Tickets::staffIds())])],
+        ], [], [
+            'side.status' => __(self::T.'status'),
+            'side.priority' => __(self::T.'priority'),
+            'side.assigned' => __(self::T.'assigned_to'),
+        ]);
+        Tickets::setStatus($ticket, $this->side['status']);
+        Tickets::setPriority($ticket, $this->side['priority']);
+        Tickets::assign($ticket, $this->side['assigned'] === '' ? null : (int) $this->side['assigned']);
+        $this->fillSide($ticket->refresh());
+        Notification::make()->title(__(self::T.'ticket_saved'))->success()->send();
     }
 
-    public function prioritize(string $priority): void
+    /**
+     * The side panel shows the ticket as stored. After a reply or Close, a choice someone changed here and did not save
+     * yet stays as they set it ($before: the stored values before that change).
+     *
+     * @param  array{status: string, priority: string, assigned: string}|null  $before
+     */
+    private function fillSide(Ticket $ticket, ?array $before = null): void
     {
-        $ticket = $this->current();
-        abort_unless($this->staff() && $this->allowed() && $ticket !== null, 403);
-        Tickets::setPriority($ticket, $priority);
+        if (! $this->staff()) {
+            return;
+        }
+        foreach (self::sideOf($ticket) as $key => $value) {
+            if ($before === null || $this->side[$key] === $before[$key]) {
+                $this->side[$key] = $value;
+            }
+        }
     }
 
-    public function assign(string $userId): void
+    /** @return array{status: string, priority: string, assigned: string} */
+    private static function sideOf(Ticket $ticket): array
     {
-        $ticket = $this->current();
-        abort_unless($this->staff() && $this->allowed() && $ticket !== null, 403);
-        Tickets::assign($ticket, $userId === '' ? null : (int) $userId);
+        return ['status' => (string) $ticket->status, 'priority' => (string) $ticket->priority, 'assigned' => (string) ($ticket->assigned_to ?? '')];
     }
 
     /** @return Collection<int, Ticket> */

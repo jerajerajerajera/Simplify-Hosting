@@ -94,6 +94,18 @@ final class Tickets
                 ->orWhereIn('server_id', Server::query()->where('owner_id', $user->id)->select('id')));
     }
 
+    /**
+     * The servers someone may open a ticket about: their own, and the ones they are a subuser of, as on the server's
+     * own Support page (a subuser saw only "No server" under My tickets; stable check 13-12).
+     *
+     * @return Builder<Server>
+     */
+    public static function serversOf(User $user): Builder
+    {
+        return Server::query()->where(fn (Builder $query) => $query->where('owner_id', $user->id)
+            ->orWhereHas('subusers', fn (Builder $subusers) => $subusers->where('user_id', $user->id)));
+    }
+
     public static function customerSees(User $user, Ticket $ticket): bool
     {
         return self::ofCustomer($user)->whereKey($ticket->id)->exists();

@@ -8,7 +8,9 @@ use App\Filament\Server\Pages\Console;
 use App\Models\Node;
 use App\Models\Role;
 use App\Models\Server;
+use App\Models\Subuser;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication;
@@ -116,7 +118,7 @@ step('settings page renders for a root admin', function () use ($admin) {
 });
 step('settings page is closed to other users', function () use ($customer) {
     must(visit($customer, HostingSettings::getUrl(panel: 'admin'))->getStatusCode() !== 200, 'a customer can open the settings');
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
     // Livewire's tester turns the abort in mount() into a 403 response instead of throwing it.
     try {
         Livewire::actingAs($customer)->test(HostingSettingsForm::class)->assertForbidden();
@@ -127,7 +129,7 @@ step('settings page is closed to other users', function () use ($customer) {
     must($closed, 'the settings form opens for a customer');
 });
 step('the settings save from the page and reject a link that is not https', function () use ($admin) {
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
     Livewire::actingAs($admin)->test(HostingSettingsForm::class)
         ->set('data.billing_url', 'https://billing.example.com/s/{uuid}')
         ->set('data.client_area_url', 'https://billing.example.com/clientarea')
@@ -141,7 +143,7 @@ step('the settings save from the page and reject a link that is not https', func
     Livewire::actingAs($admin)->test(HostingSettingsForm::class)->set('data.order_url', 'http://plain.example.com')->call('save')->assertHasErrors(['data.order_url']);
 });
 step('picking a billing system fills in its links', function () use ($admin) {
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
     Livewire::actingAs($admin)->test(HostingSettingsForm::class)
         ->set('data.billing_system', 'WHMCS')->set('data.billing_address', 'https://pay.example.com/')
         ->assertSet('data.billing_url', 'https://pay.example.com/upgrade.php?type=package&id={external_id}')
@@ -208,7 +210,7 @@ $server = Server::where('owner_id', $customer->id)->first()
     ?? Server::factory()->create(['owner_id' => $customer->id, 'name' => 'Smoke hosting server']);
 if (! $simplify) {
     step('the client area is in the account menu', function () use ($customer) {
-        $url = Filament\Facades\Filament::getPanel('app')->getUrl();
+        $url = Filament::getPanel('app')->getUrl();
         $response = visit($customer, $url);
         if ($response->isRedirect()) {
             $response = visit($customer, (string) $response->headers->get('Location'));
@@ -224,7 +226,7 @@ if (! $simplify) {
 } else {
     // P08: a customer sees a greeting with the client area and order link, and Upgrade this server on their server page.
     step('with Simplify a customer gets the greeting links and Upgrade this server', function () use ($customer, $server) {
-        Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+        Filament::setCurrentPanel(Filament::getPanel('app'));
         $boot = Livewire::actingAs($customer)->test(Overview::class)->instance()->initial();
         $urls = array_column($boot['customer'], 'url');
         must(array_slice($urls, 0, 2) === ['https://billing.example.com/clientarea', 'https://billing.example.com/store'], 'the greeting links are wrong: '.json_encode($urls));
@@ -248,7 +250,7 @@ if (! $simplify) {
         }
     });
     step('with Simplify an admin gets no greeting and starts in host mode', function () use ($admin) {
-        Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+        Filament::setCurrentPanel(Filament::getPanel('app'));
         $boot = Livewire::actingAs($admin)->test(Overview::class)->instance()->initial();
         // Simplify 1.5.6 and newer have no host mode of their own: an admin starts on the Admin page instead (below).
         must($boot['customer'] === [] && ($boot['host_mode_auto'] ?? true) === true, 'an admin gets the greeting or no host mode: '.json_encode([$boot['customer'], $boot['host_mode_auto'] ?? null]));
@@ -270,7 +272,7 @@ if ($simplify && defined('Simplify\Core\Addons\Addon::API') && Addon::API >= 5) 
             public function __construct(public $app) {}
         };
         $first = $client->actingAs($admin)->get($overview);
-        $health = Filament\Facades\Filament::getPanel('admin')->getUrl();
+        $health = Filament::getPanel('admin')->getUrl();
         must($first->isRedirect() && str_starts_with((string) $first->headers->get('Location'), rtrim($health, '/')), 'an admin does not start on the Admin page: '.$first->getStatusCode().' '.$first->headers->get('Location'));
         // The same session: the browser sends its session cookie back.
         $session = $first->getCookie(config('session.cookie'))?->getValue();
@@ -295,7 +297,7 @@ step('tickets are off until the hoster turns them on', function () use ($custome
 });
 step('a customer opens a ticket on their server and support hears of it', function () use ($admin, $customer, $server) {
     must(visit($customer, Support::getUrl(panel: 'server', tenant: $server))->getStatusCode() === 200, 'the Support page does not open for the owner');
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
+    Filament::setCurrentPanel(Filament::getPanel('server'));
     $before = $admin->notifications()->count();
     $desk = Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'server', 'serverId' => $server->id])
         ->call('start')->set('subject', 'Smoke: server stops')->set('message', 'It stops after a minute.')
@@ -309,7 +311,7 @@ step('a customer opens a ticket on their server and support hears of it', functi
 step('nobody else sees a customer\'s ticket', function () use ($customer, $stranger) {
     $ticket = Ticket::query()->where('subject', 'Smoke: server stops')->latest('id')->firstOrFail();
     must(Tickets::customerSees($customer, $ticket) && ! Tickets::customerSees($stranger, $ticket), 'the ticket shows for the wrong people');
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    Filament::setCurrentPanel(Filament::getPanel('app'));
     Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)->assertSet('ticket', null);
     try {
         Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'staff'])->assertForbidden();
@@ -322,16 +324,19 @@ step('nobody else sees a customer\'s ticket', function () use ($customer, $stran
 step('support answers, keeps a note to itself, and the customer hears of the answer', function () use ($admin, $customer) {
     $ticket = Ticket::query()->where('subject', 'Smoke: server stops')->latest('id')->firstOrFail();
     must(visit($admin, StaffTickets::getUrl(['ticket' => $ticket->id], panel: 'admin'))->getStatusCode() === 200, 'Tickets in Admin does not open');
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
     $before = $customer->notifications()->count();
-    Livewire::actingAs($admin)->test(TicketDesk::class, ['mode' => 'staff'])->call('show', $ticket->id)
+    $desk = Livewire::actingAs($admin)->test(TicketDesk::class, ['mode' => 'staff'])->call('show', $ticket->id)
         ->set('internal', true)->set('reply', 'Smoke: Java version is wrong.')->call('send')->assertHasNoErrors()
         ->set('reply', 'Smoke: we switched it to Java 21.')->call('send')->assertHasNoErrors()
-        ->call('prioritize', 'low')->call('assign', (string) $admin->id);
+        ->set('side.priority', 'low')->set('side.assigned', (string) $admin->id);
+    // HO-B4: status, priority and assignee wait for Save (P-38); before, a choice in the side panel was stored at once.
+    must($ticket->refresh()->priority === 'high' && $ticket->assigned_to === null, 'the side panel stored a choice without Save: '.json_encode($ticket));
+    $desk->call('saveSide')->assertHasNoErrors();
     $ticket->refresh();
     must($ticket->status === Ticket::ANSWERED && $ticket->customer_unread && $ticket->priority === 'low' && $ticket->assigned_to === $admin->id, 'the answer did not change the ticket: '.json_encode($ticket));
     must($customer->notifications()->count() === $before + 1, 'the customer got no notification, or one for the note');
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    Filament::setCurrentPanel(Filament::getPanel('app'));
     $html = Livewire::actingAs($customer)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)->html();
     must(str_contains($html, 'Java 21') && ! str_contains($html, 'Java version is wrong'), 'the customer sees the internal note, or not the answer');
     must(! $ticket->refresh()->customer_unread, 'opening the ticket did not mark the answer read');
@@ -355,7 +360,7 @@ step('a screenshot goes with a ticket and only the right people download it', fu
     $ticket = Ticket::query()->where('subject', 'Smoke: screenshot')->latest('id')->firstOrFail();
     $file = TicketAttachment::query()->where('ticket_id', $ticket->id)->first();
     must($file !== null && $file->name === 'crash.png' && Storage::disk('local')->exists($file->path), 'the screenshot was not stored: '.json_encode($file));
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    Filament::setCurrentPanel(Filament::getPanel('app'));
     // Livewire's download assertion needs a PHPUnit run: call the action on the component itself.
     $fetch = function (User $user, int $id): ?int {
         try {
@@ -423,7 +428,7 @@ step('another add-on starts a ticket with its text filled in (Explain)', functio
     auth()->setUser($customer);
     $url = Tickets::draft($server, 'Smoke: explained error', 'Error: the port is in use');
     must($url === Support::getUrl(['new' => 1], panel: 'server', tenant: $server), 'the draft opens somewhere else: '.$url);
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
+    Filament::setCurrentPanel(Filament::getPanel('server'));
     Livewire::actingAs($customer)->withQueryParams(['new' => 1])->test(TicketDesk::class, ['mode' => 'server', 'serverId' => $server->id])
         ->assertSet('subject', 'Smoke: explained error')->assertSet('log', 'Error: the port is in use');
     must(Tickets::takeDraft() === null, 'the draft is used more than once');
@@ -435,7 +440,7 @@ step('a customer writes at most ten messages in ten minutes, new tickets and rep
     TicketMessage::query()->where('user_id', $stranger->id)->update(['created_at' => now()->subHour()]);
     $before = TicketMessage::query()->where('user_id', $stranger->id)->count();
     $written = fn (): int => TicketMessage::query()->where('user_id', $stranger->id)->count() - $before;
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    Filament::setCurrentPanel(Filament::getPanel('app'));
     $desk = Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])
         ->call('start')->set('subject', 'Smoke: fast')->set('message', 'Message 1')->set('category', 'Technical problem')->call('create')->assertHasNoErrors();
     $ticket = Ticket::query()->where('subject', 'Smoke: fast')->latest('id')->firstOrFail();
@@ -451,7 +456,7 @@ step('a customer writes at most ten messages in ten minutes, new tickets and rep
     must($new->errors()->first('message') === $tooFast, 'the new ticket says: '.$new->errors()->first('message'));
     must($written() === 10 && Ticket::query()->where('subject', 'Smoke: faster')->doesntExist(), 'the eleventh message was saved: '.$written());
     // Support answers as often as it needs to.
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
     $support = Livewire::actingAs($admin)->test(TicketDesk::class, ['mode' => 'staff'])->call('show', $ticket->id);
     for ($i = 1; $i <= 11; $i++) {
         $support->set('reply', 'Answer '.$i)->call('send')->assertHasNoErrors();
@@ -459,10 +464,26 @@ step('a customer writes at most ten messages in ten minutes, new tickets and rep
     must(TicketMessage::query()->where('ticket_id', $ticket->id)->where('staff', true)->count() === 11, 'support was held back');
     // Ten minutes after the first message there is room for one again.
     TicketMessage::query()->where('user_id', $stranger->id)->where('body', 'Message 1')->update(['created_at' => now()->subMinutes(11)]);
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    Filament::setCurrentPanel(Filament::getPanel('app'));
     Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)
         ->set('reply', 'Message 11')->call('send')->assertHasNoErrors();
     must($written() === 11, 'the customer cannot write again after ten minutes: '.$written());
+});
+step('a subuser opens a ticket about a server they help with from My tickets (HO-B5)', function () use ($server, $stranger) {
+    // Stable check 13-12: under My tickets a subuser only had "No server"; the server's own Support page worked.
+    $helper = User::where('email', 'smoke-hosting-subuser@example.com')->first()
+        ?? User::factory()->create(['email' => 'smoke-hosting-subuser@example.com']);
+    Subuser::query()->firstOrCreate(['server_id' => $server->id, 'user_id' => $helper->id], ['permissions' => ['control.console']]);
+    Filament::setCurrentPanel(Filament::getPanel('app'));
+    $desk = Livewire::actingAs($helper)->test(TicketDesk::class, ['mode' => 'account'])->call('start');
+    must(array_key_exists($server->id, $desk->instance()->servers()), 'a subuser does not see the server under My tickets');
+    $desk->set('subject', 'Smoke: subuser')->set('message', 'Help with this server.')->set('category', 'Technical problem')->set('about', (string) $server->id)->call('create')->assertHasNoErrors();
+    must(Ticket::query()->where('subject', 'Smoke: subuser')->value('server_id') === $server->id, 'the subuser\'s ticket is not about the server');
+    // Last: actingAs() changes the user for every component after it, $desk too.
+    must(! array_key_exists($server->id, Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->instance()->servers()), 'someone without access sees the server');
+});
+step('the server menu says Tickets, the account menu My tickets', function () {
+    must(Support::getNavigationLabel() === __('simplify-hosting::tickets.server_menu') && __('simplify-hosting::tickets.server_menu') === 'Tickets', 'the server menu item is still called '.Support::getNavigationLabel());
 });
 
 echo $failed ? "Some steps failed\n" : "All steps passed\n";

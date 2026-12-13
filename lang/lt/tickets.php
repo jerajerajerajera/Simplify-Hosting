@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Pagalba',
+    'server_menu' => 'Užklausos',
     'title_server' => 'Šio serverio užklausos',
     'title_account' => 'Mano užklausos',
     'title_staff' => 'Užklausos',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Atšaukti',
     'send' => 'Siųsti',
     'sent' => 'Išsiųsta',
+    'ticket_saved' => 'Užklausa išsaugota',
     'too_many' => 'Jau turite :count atviras užklausas. Uždarykite vieną prieš atidarydami naują.',
     'too_fast' => 'Siunčiate žinutes labai greitai. Bandykite dar kartą po kelių minučių.',
     'back' => 'Atgal',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Pagalba atsakė į užklausą #:id',
     'settings_help' => 'Klientai klausia iš savo serverio arba paskyros meniu. Atsako root administratoriai ir kiekviena rolė su Ticket › Handle skiltyje People › Roles.',
     'setting_on' => 'Leisti klientams kurti užklausas',
-    'setting_on_help' => 'Rodo Pagalbą serverių puslapiuose ir Mano užklausas paskyros meniu.',
+    'setting_on_help' => 'Rodo Užklausas serverių puslapiuose ir Mano užklausas paskyros meniu.',
     'setting_without_server' => 'Leisti užklausas be serverio',
     'setting_without_server_help' => 'Atsiskaitymo ir bendriems klausimams, iš Mano užklausų.',
     'setting_auto_close' => 'Uždaryti užklausas po 7 dienų be kliento atsakymo',

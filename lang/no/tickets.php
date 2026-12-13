@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Support',
+    'server_menu' => 'Saker',
     'title_server' => 'Saker for denne serveren',
     'title_account' => 'Mine saker',
     'title_staff' => 'Saker',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Avbryt',
     'send' => 'Send',
     'sent' => 'Sendt',
+    'ticket_saved' => 'Sak lagret',
     'too_many' => 'Du har allerede :count åpne saker. Lukk en før du åpner en ny.',
     'too_fast' => 'Du sender meldinger veldig raskt. Prøv igjen om noen minutter.',
     'back' => 'Tilbake',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Support har svart på sak #:id',
     'settings_help' => 'Kunder stiller spørsmål fra serveren eller kontomenyen. Root admins svarer, og det gjør også alle roller med Ticket › Handle under People › Roles.',
     'setting_on' => 'La kunder åpne saker',
-    'setting_on_help' => 'Viser Support på serversider og Mine saker i kontomenyen.',
+    'setting_on_help' => 'Viser Saker på serversider og Mine saker i kontomenyen.',
     'setting_without_server' => 'Tillat saker uten server',
     'setting_without_server_help' => 'For fakturering og generelle spørsmål, fra Mine saker.',
     'setting_auto_close' => 'Lukk saker etter 7 dager uten svar fra kunden',

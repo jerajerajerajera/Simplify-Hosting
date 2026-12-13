@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Support',
+    'server_menu' => 'Tickets',
     'title_server' => 'Tickets for denne server',
     'title_account' => 'Mine tickets',
     'title_staff' => 'Tickets',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Annuller',
     'send' => 'Send',
     'sent' => 'Sendt',
+    'ticket_saved' => 'Ticket gemt',
     'too_many' => 'Du har allerede :count åbne tickets. Luk en, før du åbner en ny.',
     'too_fast' => 'Du sender beskeder meget hurtigt. Prøv igen om et par minutter.',
     'back' => 'Tilbage',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Support har besvaret ticket #:id',
     'settings_help' => 'Kunder stiller spørgsmål fra deres server eller kontomenu. Root admins svarer, og det gør alle roller med Ticket › Handle under People › Roles også.',
     'setting_on' => 'Lad kunder åbne tickets',
-    'setting_on_help' => 'Viser Support på serversider og Mine tickets i kontomenuen.',
+    'setting_on_help' => 'Viser Tickets på serversider og Mine tickets i kontomenuen.',
     'setting_without_server' => 'Tillad tickets uden server',
     'setting_without_server_help' => 'Til fakturering og generelle spørgsmål, fra Mine tickets.',
     'setting_auto_close' => 'Luk tickets efter 7 dage uden svar fra kunden',

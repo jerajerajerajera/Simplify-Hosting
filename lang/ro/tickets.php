@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Asistență',
+    'server_menu' => 'Tichete',
     'title_server' => 'Tichetele acestui server',
     'title_account' => 'Tichetele mele',
     'title_staff' => 'Tichete',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Anulează',
     'send' => 'Trimite',
     'sent' => 'Trimis',
+    'ticket_saved' => 'Tichet salvat',
     'too_many' => 'Ai deja :count tichete deschise. Închide unul înainte să deschizi altul.',
     'too_fast' => 'Trimiți mesaje foarte repede. Încearcă din nou peste câteva minute.',
     'back' => 'Înapoi',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Asistența a răspuns la tichetul #:id',
     'settings_help' => 'Clienții întreabă din serverul lor sau din meniul contului. Răspund root adminii și fiecare rol cu Ticket › Handle în People › Roles.',
     'setting_on' => 'Permite clienților să deschidă tichete',
-    'setting_on_help' => 'Afișează Asistență pe paginile serverelor și Tichetele mele în meniul contului.',
+    'setting_on_help' => 'Afișează Tichete pe paginile serverelor și Tichetele mele în meniul contului.',
     'setting_without_server' => 'Permite tichete fără server',
     'setting_without_server_help' => 'Pentru facturare și întrebări generale, din Tichetele mele.',
     'setting_auto_close' => 'Închide tichetele după 7 zile fără răspuns de la client',

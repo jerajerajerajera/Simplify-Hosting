@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Destek',
+    'server_menu' => 'Talepler',
     'title_server' => 'Bu sunucunun talepleri',
     'title_account' => 'Taleplerim',
     'title_staff' => 'Talepler',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'İptal',
     'send' => 'Gönder',
     'sent' => 'Gönderildi',
+    'ticket_saved' => 'Talep kaydedildi',
     'too_many' => 'Zaten :count açık talebin var. Yenisini açmadan önce birini kapat.',
     'too_fast' => 'Çok hızlı mesaj gönderiyorsun. Birkaç dakika sonra tekrar dene.',
     'back' => 'Geri',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Destek #:id numaralı talebi yanıtladı',
     'settings_help' => 'Müşteriler sunucularından veya hesap menüsünden soru sorar. Root adminler ve People › Roles altında Ticket › Handle yetkisi olan her rol yanıtlar.',
     'setting_on' => 'Müşterilerin talep açmasına izin ver',
-    'setting_on_help' => 'Sunucu sayfalarında Destek\'i ve hesap menüsünde Taleplerim\'i gösterir.',
+    'setting_on_help' => 'Sunucu sayfalarında Talepler\'i ve hesap menüsünde Taleplerim\'i gösterir.',
     'setting_without_server' => 'Sunucusuz taleplere izin ver',
     'setting_without_server_help' => 'Faturalandırma ve genel sorular için, Taleplerim\'den.',
     'setting_auto_close' => 'Müşteri 7 gün yanıt vermezse talepleri kapat',

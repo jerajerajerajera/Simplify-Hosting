@@ -2,6 +2,7 @@
 
 return [
     'support' => '지원',
+    'server_menu' => '티켓',
     'title_server' => '이 서버의 티켓',
     'title_account' => '내 티켓',
     'title_staff' => '티켓',
@@ -24,6 +25,7 @@ return [
     'cancel' => '취소',
     'send' => '보내기',
     'sent' => '보냈습니다',
+    'ticket_saved' => '티켓을 저장했습니다',
     'too_many' => '이미 열린 티켓이 :count개 있습니다. 새로 열기 전에 하나를 닫으세요.',
     'too_fast' => '메시지를 너무 빠르게 보내고 있습니다. 몇 분 후에 다시 시도하세요.',
     'back' => '뒤로',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => '지원팀이 티켓 #:id에 답변했습니다',
     'settings_help' => '고객은 서버나 계정 메뉴에서 질문합니다. root admin과 People › Roles에서 Ticket › Handle 권한이 있는 모든 역할이 답변합니다.',
     'setting_on' => '고객이 티켓을 열 수 있게 하기',
-    'setting_on_help' => '서버 페이지에 지원을, 계정 메뉴에 내 티켓을 표시합니다.',
+    'setting_on_help' => '서버 페이지에 티켓을, 계정 메뉴에 내 티켓을 표시합니다.',
     'setting_without_server' => '서버 없는 티켓 허용',
     'setting_without_server_help' => '결제 및 일반 질문용, 내 티켓에서.',
     'setting_auto_close' => '고객 답장이 7일 동안 없으면 티켓 닫기',

@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Support',
+    'server_menu' => 'Tickets',
     'title_server' => 'Tickets for this server',
     'title_account' => 'My tickets',
     'title_staff' => 'Tickets',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Cancel',
     'send' => 'Send',
     'sent' => 'Sent',
+    'ticket_saved' => 'Ticket saved',
     'too_many' => 'You already have :count open tickets. Close one before you open another.',
     'too_fast' => 'You are sending messages very fast. Try again in a few minutes.',
     'back' => 'Back',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Support answered ticket #:id',
     'settings_help' => 'Customers ask questions from their server or account menu. Root admins answer them, and so does every role with Ticket › Handle under People › Roles.',
     'setting_on' => 'Let customers open tickets',
-    'setting_on_help' => 'Shows Support on server pages and My tickets in the account menu.',
+    'setting_on_help' => 'Shows Tickets on server pages and My tickets in the account menu.',
     'setting_without_server' => 'Allow tickets without a server',
     'setting_without_server_help' => 'For billing and general questions, from My tickets.',
     'setting_auto_close' => 'Close tickets after 7 days without a reply from the customer',

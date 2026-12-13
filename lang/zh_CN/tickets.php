@@ -2,6 +2,7 @@
 
 return [
     'support' => '支持',
+    'server_menu' => '工单',
     'title_server' => '此服务器的工单',
     'title_account' => '我的工单',
     'title_staff' => '工单',
@@ -24,6 +25,7 @@ return [
     'cancel' => '取消',
     'send' => '发送',
     'sent' => '已发送',
+    'ticket_saved' => '工单已保存',
     'too_many' => '你已有 :count 个未关闭的工单。请先关闭一个再新建。',
     'too_fast' => '你发送消息的速度太快了。请过几分钟再试。',
     'back' => '返回',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => '支持人员已回复工单 #:id',
     'settings_help' => '客户从服务器或账户菜单提问。root admin 以及在 People › Roles 中拥有 Ticket › Handle 权限的每个角色都会回复。',
     'setting_on' => '允许客户提交工单',
-    'setting_on_help' => '在服务器页面显示支持，在账户菜单显示我的工单。',
+    'setting_on_help' => '在服务器页面显示工单，在账户菜单显示我的工单。',
     'setting_without_server' => '允许不关联服务器的工单',
     'setting_without_server_help' => '用于账单和一般问题，从我的工单提交。',
     'setting_auto_close' => '客户 7 天未回复时关闭工单',

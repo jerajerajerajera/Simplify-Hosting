@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Támogatás',
+    'server_menu' => 'Jegyek',
     'title_server' => 'A szerver jegyei',
     'title_account' => 'Jegyeim',
     'title_staff' => 'Jegyek',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Mégse',
     'send' => 'Küldés',
     'sent' => 'Elküldve',
+    'ticket_saved' => 'Jegy mentve',
     'too_many' => 'Már :count nyitott jegyed van. Zárj le egyet, mielőtt újat nyitsz.',
     'too_fast' => 'Nagyon gyorsan küldesz üzeneteket. Próbáld újra néhány perc múlva.',
     'back' => 'Vissza',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'A támogatás válaszolt a #:id jegyre',
     'settings_help' => 'Az ügyfelek a szerverükről vagy a fiókmenüből kérdeznek. A root adminok válaszolnak, és minden szerepkör, amelynek van Ticket › Handle joga a People › Roles alatt.',
     'setting_on' => 'Az ügyfelek nyithatnak jegyet',
-    'setting_on_help' => 'Megjeleníti a Támogatást a szerveroldalakon és a Jegyeimet a fiókmenüben.',
+    'setting_on_help' => 'Megjeleníti a Jegyekt a szerveroldalakon és a Jegyeimet a fiókmenüben.',
     'setting_without_server' => 'Szerver nélküli jegyek engedélyezése',
     'setting_without_server_help' => 'Számlázási és általános kérdésekhez, a Jegyeim oldalról.',
     'setting_auto_close' => 'Jegyek lezárása 7 nap után, ha az ügyfél nem válaszol',

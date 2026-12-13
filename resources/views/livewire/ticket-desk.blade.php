@@ -22,12 +22,17 @@
                 · {{ $t('priority') }}: {{ $priorityLabel($current->priority) }}
             </x-slot>
             <x-slot name="afterHeader">
-                <x-filament::button color="gray" icon="tabler-arrow-left" wire:click="back">{{ $t('back') }}</x-filament::button>
+                {{-- Back asks first while the side panel has changes nobody saved (P-38). --}}
+                <x-filament::button color="gray" icon="tabler-arrow-left" x-on:click="(window.SimplifyUnsaved?.guard || ((go) => go()))(() => $wire.back())">{{ $t('back') }}</x-filament::button>
                 @if ($staff && $current->server)
                     <x-filament::button color="gray" icon="tabler-external-link" tag="a" :href="\App\Filament\Server\Pages\Console::getUrl(panel: 'server', tenant: $current->server)">{{ $t('open_server') }}</x-filament::button>
                 @endif
                 @if ($current->status !== 'closed')
                     <x-filament::button color="gray" icon="tabler-x" wire:click="close">{{ $t('close') }}</x-filament::button>
+                @endif
+                @if ($staff)
+                    {{-- Status, priority and assignee are stored with Save, last in the title bar (P-8, P-38). --}}
+                    <x-filament::button icon="tabler-device-floppy" wire:click="saveSide">{{ __('simplify-hosting::unsaved.save') }}</x-filament::button>
                 @endif
             </x-slot>
 
@@ -88,29 +93,29 @@
                 </div>
 
                 @if ($staff)
-                    <aside class="sh-side">
+                    <aside class="sh-side" data-simplify-unsaved="side" data-simplify-save="saveSide">
                         <label class="sh-label" for="sh-status">{{ $t('status') }}</label>
                         <x-filament::input.wrapper>
-                            <x-filament::input.select id="sh-status" wire:change="status($event.target.value)">
+                            <x-filament::input.select id="sh-status" wire:model="side.status">
                                 @foreach (\Simplify\Hosting\Models\Ticket::STATUSES as $status)
-                                    <option value="{{ $status }}" @selected($current->status === $status)>{{ $statusLabel($status) }}</option>
+                                    <option value="{{ $status }}">{{ $statusLabel($status) }}</option>
                                 @endforeach
                             </x-filament::input.select>
                         </x-filament::input.wrapper>
                         <label class="sh-label" for="sh-priority">{{ $t('priority') }}</label>
                         <x-filament::input.wrapper>
-                            <x-filament::input.select id="sh-priority" wire:change="prioritize($event.target.value)">
+                            <x-filament::input.select id="sh-priority" wire:model="side.priority">
                                 @foreach (\Simplify\Hosting\Models\Ticket::PRIORITIES as $level)
-                                    <option value="{{ $level }}" @selected($current->priority === $level)>{{ $priorityLabel($level) }}</option>
+                                    <option value="{{ $level }}">{{ $priorityLabel($level) }}</option>
                                 @endforeach
                             </x-filament::input.select>
                         </x-filament::input.wrapper>
                         <label class="sh-label" for="sh-assign">{{ $t('assigned_to') }}</label>
                         <x-filament::input.wrapper>
-                            <x-filament::input.select id="sh-assign" wire:change="assign($event.target.value)">
+                            <x-filament::input.select id="sh-assign" wire:model="side.assigned">
                                 <option value="">{{ $t('nobody') }}</option>
                                 @foreach ($staffNames as $id => $username)
-                                    <option value="{{ $id }}" @selected($current->assigned_to === $id)>{{ $username }}</option>
+                                    <option value="{{ $id }}">{{ $username }}</option>
                                 @endforeach
                             </x-filament::input.select>
                         </x-filament::input.wrapper>
@@ -120,6 +125,8 @@
                             <dt>{{ $t('opened') }}</dt><dd>{{ $current->created_at?->diffForHumans() }}</dd>
                         </dl>
                     </aside>
+                    {{-- Without Simplify: the same "Changes made" bar for the side panel. --}}
+                    @include('simplify-hosting::partials.unsaved', ['watch' => 'side', 'save' => 'saveSide'])
                 @endif
             </div>
         </x-filament::section>

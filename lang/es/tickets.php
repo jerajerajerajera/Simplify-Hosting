@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Soporte',
+    'server_menu' => 'Tickets',
     'title_server' => 'Tickets de este servidor',
     'title_account' => 'Mis tickets',
     'title_staff' => 'Tickets',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Cancelar',
     'send' => 'Enviar',
     'sent' => 'Enviado',
+    'ticket_saved' => 'Ticket guardado',
     'too_many' => 'Ya tienes :count tickets abiertos. Cierra uno antes de abrir otro.',
     'too_fast' => 'Estás enviando mensajes muy rápido. Inténtalo de nuevo en unos minutos.',
     'back' => 'Volver',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'El soporte respondió al ticket #:id',
     'settings_help' => 'Los clientes preguntan desde su servidor o el menú de su cuenta. Los root admins responden, y también cada rol con Ticket › Handle en People › Roles.',
     'setting_on' => 'Permitir que los clientes abran tickets',
-    'setting_on_help' => 'Muestra Soporte en las páginas de servidor y Mis tickets en el menú de la cuenta.',
+    'setting_on_help' => 'Muestra Tickets en las páginas de servidor y Mis tickets en el menú de la cuenta.',
     'setting_without_server' => 'Permitir tickets sin servidor',
     'setting_without_server_help' => 'Para facturación y preguntas generales, desde Mis tickets.',
     'setting_auto_close' => 'Cerrar los tickets tras 7 días sin respuesta del cliente',

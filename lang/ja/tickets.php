@@ -2,6 +2,7 @@
 
 return [
     'support' => 'サポート',
+    'server_menu' => 'チケット',
     'title_server' => 'このサーバーのチケット',
     'title_account' => 'マイチケット',
     'title_staff' => 'チケット',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'キャンセル',
     'send' => '送信',
     'sent' => '送信しました',
+    'ticket_saved' => 'チケットを保存しました',
     'too_many' => 'すでに :count 件のチケットが開いています。新しく開く前に 1 件閉じてください。',
     'too_fast' => 'メッセージの送信が速すぎます。数分後にもう一度お試しください。',
     'back' => '戻る',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'サポートがチケット #:id に回答しました',
     'settings_help' => 'お客様はサーバーやアカウントメニューから質問します。root admin と、People › Roles で Ticket › Handle を持つすべてのロールが回答します。',
     'setting_on' => 'お客様がチケットを開けるようにする',
-    'setting_on_help' => 'サーバーページにサポート、アカウントメニューにマイチケットを表示します。',
+    'setting_on_help' => 'サーバーページにチケット、アカウントメニューにマイチケットを表示します。',
     'setting_without_server' => 'サーバーなしのチケットを許可',
     'setting_without_server_help' => '請求や一般的な質問用に、マイチケットから。',
     'setting_auto_close' => 'お客様から 7 日間返信がないチケットを閉じる',

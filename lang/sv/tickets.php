@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Support',
+    'server_menu' => 'Ärenden',
     'title_server' => 'Ärenden för den här servern',
     'title_account' => 'Mina ärenden',
     'title_staff' => 'Ärenden',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Avbryt',
     'send' => 'Skicka',
     'sent' => 'Skickat',
+    'ticket_saved' => 'Ärendet sparat',
     'too_many' => 'Du har redan :count öppna ärenden. Stäng ett innan du öppnar ett nytt.',
     'too_fast' => 'Du skickar meddelanden väldigt snabbt. Försök igen om några minuter.',
     'back' => 'Tillbaka',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Supporten har svarat på ärende #:id',
     'settings_help' => 'Kunder ställer frågor från sin server eller kontomeny. Root admins svarar, och det gör även varje roll med Ticket › Handle under People › Roles.',
     'setting_on' => 'Låt kunder öppna ärenden',
-    'setting_on_help' => 'Visar Support på serversidor och Mina ärenden i kontomenyn.',
+    'setting_on_help' => 'Visar Ärenden på serversidor och Mina ärenden i kontomenyn.',
     'setting_without_server' => 'Tillåt ärenden utan server',
     'setting_without_server_help' => 'För fakturering och allmänna frågor, från Mina ärenden.',
     'setting_auto_close' => 'Stäng ärenden efter 7 dagar utan svar från kunden',

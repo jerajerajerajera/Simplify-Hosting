@@ -36,6 +36,7 @@ Plugins heten naar hun id: `simplify` (kern), `simplify-toolkit`, `simplify-serv
 | KP-5 | event | `simplify.embed.server` | simplify | simplify-toolkit | Toolkit (`EmbedDetails`), website-plugin |
 | KP-6 | hook | `simplify::problem.actions` | simplify-explain | simplify, simplify-toolkit, simplify-servermaker, simplify-eggupdates | elke plugin met foutmeldingen |
 | KP-7 | browser-event | `simplify:create` | simplify | simplify-servermaker | Server Maker (Create-knoppen in Admin) |
+| KP-78 | browser-event | `simplify-unsaved-done` + `window.SimplifyUnsaved.done()` | simplify (`unsaved.js`, `closeCreate()` in de Create-popup) | simplify-servermaker, simplify-toolkit, simplify-hosting | Server Maker (na Create/Delete draft); add-ons met eigen standalone-balk luisteren naar het event |
 
 ## Addon-methodes (`Simplify\Core\Addons\Addon`, ADDONS.md)
 

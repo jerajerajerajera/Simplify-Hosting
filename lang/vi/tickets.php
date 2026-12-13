@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Hỗ trợ',
+    'server_menu' => 'Phiếu hỗ trợ',
     'title_server' => 'Phiếu hỗ trợ của máy chủ này',
     'title_account' => 'Phiếu của tôi',
     'title_staff' => 'Phiếu hỗ trợ',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Hủy',
     'send' => 'Gửi',
     'sent' => 'Đã gửi',
+    'ticket_saved' => 'Đã lưu phiếu hỗ trợ',
     'too_many' => 'Bạn đã có :count phiếu đang mở. Hãy đóng một phiếu trước khi mở phiếu mới.',
     'too_fast' => 'Bạn đang gửi tin nhắn rất nhanh. Hãy thử lại sau vài phút.',
     'back' => 'Quay lại',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Bộ phận hỗ trợ đã trả lời phiếu #:id',
     'settings_help' => 'Khách hàng đặt câu hỏi từ máy chủ hoặc menu tài khoản. Root admin trả lời, và mọi vai trò có Ticket › Handle trong People › Roles cũng vậy.',
     'setting_on' => 'Cho phép khách hàng mở phiếu',
-    'setting_on_help' => 'Hiện Hỗ trợ trên trang máy chủ và Phiếu của tôi trong menu tài khoản.',
+    'setting_on_help' => 'Hiện Phiếu hỗ trợ trên trang máy chủ và Phiếu của tôi trong menu tài khoản.',
     'setting_without_server' => 'Cho phép phiếu không có máy chủ',
     'setting_without_server_help' => 'Cho thanh toán và câu hỏi chung, từ Phiếu của tôi.',
     'setting_auto_close' => 'Đóng phiếu sau 7 ngày nếu khách hàng không trả lời',

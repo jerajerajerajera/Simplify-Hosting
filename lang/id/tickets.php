@@ -2,6 +2,7 @@
 
 return [
     'support' => 'Bantuan',
+    'server_menu' => 'Tiket',
     'title_server' => 'Tiket untuk server ini',
     'title_account' => 'Tiket saya',
     'title_staff' => 'Tiket',
@@ -24,6 +25,7 @@ return [
     'cancel' => 'Batal',
     'send' => 'Kirim',
     'sent' => 'Terkirim',
+    'ticket_saved' => 'Tiket disimpan',
     'too_many' => 'Anda sudah punya :count tiket terbuka. Tutup satu sebelum membuka yang baru.',
     'too_fast' => 'Anda mengirim pesan sangat cepat. Coba lagi dalam beberapa menit.',
     'back' => 'Kembali',
@@ -66,7 +68,7 @@ return [
     'notify_answered' => 'Bantuan menjawab tiket #:id',
     'settings_help' => 'Pelanggan bertanya dari server atau menu akun mereka. Root admin menjawabnya, begitu juga setiap peran dengan Ticket › Handle di People › Roles.',
     'setting_on' => 'Izinkan pelanggan membuka tiket',
-    'setting_on_help' => 'Menampilkan Bantuan di halaman server dan Tiket saya di menu akun.',
+    'setting_on_help' => 'Menampilkan Tiket di halaman server dan Tiket saya di menu akun.',
     'setting_without_server' => 'Izinkan tiket tanpa server',
     'setting_without_server_help' => 'Untuk tagihan dan pertanyaan umum, dari Tiket saya.',
     'setting_auto_close' => 'Tutup tiket setelah 7 hari tanpa balasan pelanggan',

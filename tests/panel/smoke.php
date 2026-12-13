@@ -324,10 +324,13 @@ step('support answers, keeps a note to itself, and the customer hears of the ans
     must(visit($admin, StaffTickets::getUrl(['ticket' => $ticket->id], panel: 'admin'))->getStatusCode() === 200, 'Tickets in Admin does not open');
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     $before = $customer->notifications()->count();
-    Livewire::actingAs($admin)->test(TicketDesk::class, ['mode' => 'staff'])->call('show', $ticket->id)
+    $desk = Livewire::actingAs($admin)->test(TicketDesk::class, ['mode' => 'staff'])->call('show', $ticket->id)
         ->set('internal', true)->set('reply', 'Smoke: Java version is wrong.')->call('send')->assertHasNoErrors()
         ->set('reply', 'Smoke: we switched it to Java 21.')->call('send')->assertHasNoErrors()
-        ->call('prioritize', 'low')->call('assign', (string) $admin->id);
+        ->set('side.priority', 'low')->set('side.assigned', (string) $admin->id);
+    // HO-B4: status, priority and assignee wait for Save (P-38); before, a choice in the side panel was stored at once.
+    must($ticket->refresh()->priority === 'high' && $ticket->assigned_to === null, 'the side panel stored a choice without Save: '.json_encode($ticket));
+    $desk->call('saveSide')->assertHasNoErrors();
     $ticket->refresh();
     must($ticket->status === Ticket::ANSWERED && $ticket->customer_unread && $ticket->priority === 'low' && $ticket->assigned_to === $admin->id, 'the answer did not change the ticket: '.json_encode($ticket));
     must($customer->notifications()->count() === $before + 1, 'the customer got no notification, or one for the note');
@@ -463,6 +466,21 @@ step('a customer writes at most ten messages in ten minutes, new tickets and rep
     Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->call('show', $ticket->id)
         ->set('reply', 'Message 11')->call('send')->assertHasNoErrors();
     must($written() === 11, 'the customer cannot write again after ten minutes: '.$written());
+});
+step('a subuser opens a ticket about a server they help with from My tickets (HO-B5)', function () use ($server, $stranger) {
+    // Stable check 13-12: under My tickets a subuser only had "No server"; the server's own Support page worked.
+    $helper = User::where('email', 'smoke-hosting-subuser@example.com')->first()
+        ?? User::factory()->create(['email' => 'smoke-hosting-subuser@example.com']);
+    App\Models\Subuser::query()->firstOrCreate(['server_id' => $server->id, 'user_id' => $helper->id], ['permissions' => ['control.console']]);
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    $desk = Livewire::actingAs($helper)->test(TicketDesk::class, ['mode' => 'account'])->call('start');
+    must(array_key_exists($server->id, $desk->instance()->servers()), 'a subuser does not see the server under My tickets');
+    must(! array_key_exists($server->id, Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->instance()->servers()), 'someone without access sees the server');
+    $desk->set('subject', 'Smoke: subuser')->set('message', 'Help with this server.')->set('category', 'Technical problem')->set('about', (string) $server->id)->call('create')->assertHasNoErrors();
+    must(Ticket::query()->where('subject', 'Smoke: subuser')->value('server_id') === $server->id, 'the subuser\'s ticket is not about the server');
+});
+step('the server menu says Tickets, the account menu My tickets', function () {
+    must(Support::getNavigationLabel() === __('simplify-hosting::tickets.server_menu') && __('simplify-hosting::tickets.server_menu') === 'Tickets', 'the server menu item is still called '.Support::getNavigationLabel());
 });
 
 echo $failed ? "Some steps failed\n" : "All steps passed\n";

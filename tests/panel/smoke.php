@@ -477,9 +477,10 @@ step('a subuser opens a ticket about a server they help with from My tickets (HO
     Filament::setCurrentPanel(Filament::getPanel('app'));
     $desk = Livewire::actingAs($helper)->test(TicketDesk::class, ['mode' => 'account'])->call('start');
     must(array_key_exists($server->id, $desk->instance()->servers()), 'a subuser does not see the server under My tickets');
-    must(! array_key_exists($server->id, Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->instance()->servers()), 'someone without access sees the server');
     $desk->set('subject', 'Smoke: subuser')->set('message', 'Help with this server.')->set('category', 'Technical problem')->set('about', (string) $server->id)->call('create')->assertHasNoErrors();
     must(Ticket::query()->where('subject', 'Smoke: subuser')->value('server_id') === $server->id, 'the subuser\'s ticket is not about the server');
+    // Last: actingAs() changes the user for every component after it, $desk too.
+    must(! array_key_exists($server->id, Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->instance()->servers()), 'someone without access sees the server');
 });
 step('the server menu says Tickets, the account menu My tickets', function () {
     must(Support::getNavigationLabel() === __('simplify-hosting::tickets.server_menu') && __('simplify-hosting::tickets.server_menu') === 'Tickets', 'the server menu item is still called '.Support::getNavigationLabel());

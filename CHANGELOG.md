@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.4
+
 - Changed: the ticket item in a server's menu is now called Tickets, so it no longer looks like the Support link in the account menu.
 - Fixed: in a ticket in Admin, Status, Priority and Assigned to were stored as soon as you picked them. They now show "Changes made" and are stored with Save, like every other page.
 - Fixed: a subuser who opened a ticket from My tickets could only pick "No server". The servers they help with are listed now too.

@@ -4,6 +4,7 @@ return [
     'title' => 'Găzduire',
     'description' => 'Linkuri de facturare, o zonă de client pentru clienți și pagina Admin ca pagină de start pentru adminii panourilor mari.',
     'customers' => 'Pentru clienți',
+    'billing_menu' => 'Facturare',
     'billing' => 'Link de facturare',
     'billing_help' => 'Unde clienții gestionează sau îmbunătățesc un server, de exemplu zona de clienți WHMCS, Paymenter sau HostBill. {uuid} și {external_id} devin valorile serverului.',
     'client_area' => 'Link către zona clientului',

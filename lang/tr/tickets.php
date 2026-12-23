@@ -6,6 +6,7 @@ return [
     'title_server' => 'Bu sunucunun talepleri',
     'title_account' => 'Taleplerim',
     'title_staff' => 'Talepler',
+    'settings' => 'Ayarlar',
     'subtitle_customer' => 'Sağlayıcına soruların ve yanıtları.',
     'subtitle_staff' => 'Müşterilerin soruları. Kalın talepler, henüz kimsenin okumadığı bir yanıt içerir.',
     'new' => 'Yeni talep',

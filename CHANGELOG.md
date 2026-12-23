@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed: with the newest Simplify, its settings stand at their subject in the Admin menu: Billing under Connections, Tickets under People with a gear for the ticket settings, and the start page for admins under Start page & maintenance.
+- Changed: with tickets on, everyone's account menu has one line for help, My tickets, with the support link on that page.
 - Fixed: when a ticket was assigned to someone whose account is gone or who no longer handles tickets, nobody heard of the customer's reply, and Status and Priority of that ticket could not be saved. Everyone of support is told now, and the ticket counts as not assigned (HO-B7).
 
 ## 2.0.0-rc.4

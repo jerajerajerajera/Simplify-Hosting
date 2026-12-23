@@ -4,6 +4,7 @@ return [
     'title' => 'Хостинг',
     'description' => 'Linkovi za naplatu, korisnička zona za klijente i stranica Admin kao početna stranica za administratore velikih panela.',
     'customers' => 'За клијенте',
+    'billing_menu' => 'Наплата',
     'billing' => 'Линк за наплату',
     'billing_help' => 'Где клијенти управљају сервером или га надограђују, на пример ваша клијентска зона у WHMCS, Paymenter или HostBill. {uuid} и {external_id} постају вредности сервера.',
     'client_area' => 'Веза до клијентске зоне',

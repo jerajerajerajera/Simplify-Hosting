@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Abrechnungslinks, ein Kundenbereich für Kunden und die Admin-Seite als Startseite für Admins großer Panels.',
     'customers' => 'Für Kunden',
+    'billing_menu' => 'Abrechnung',
     'billing' => 'Abrechnungslink',
     'billing_help' => 'Wo Kunden einen Server verwalten oder upgraden, zum Beispiel dein Kundenbereich in WHMCS, Paymenter oder HostBill. {uuid} und {external_id} werden zu den Werten des Servers.',
     'client_area' => 'Link zum Kundenbereich',

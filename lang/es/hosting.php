@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Enlaces de facturación, un área de cliente para los clientes y la página Admin como página de inicio para los administradores de paneles grandes.',
     'customers' => 'Para clientes',
+    'billing_menu' => 'Facturación',
     'billing' => 'Enlace de facturación',
     'billing_help' => 'Donde los clientes gestionan o mejoran un servidor, por ejemplo tu área de clientes de WHMCS, Paymenter o HostBill. {uuid} y {external_id} se convierten en los valores del servidor.',
     'client_area' => 'Enlace al área de clientes',

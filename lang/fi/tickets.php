@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tämän palvelimen tiketit',
     'title_account' => 'Omat tiketit',
     'title_staff' => 'Tiketit',
+    'settings' => 'Asetukset',
     'subtitle_customer' => 'Kysymykset palveluntarjoajallesi ja niiden vastaukset.',
     'subtitle_staff' => 'Asiakkaiden kysymykset. Lihavoiduissa tiketeissä on vastaus, jota kukaan ei ole vielä lukenut.',
     'new' => 'Uusi tiketti',

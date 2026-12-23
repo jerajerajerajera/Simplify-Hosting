@@ -6,6 +6,7 @@ return [
     'title_server' => 'Šio serverio užklausos',
     'title_account' => 'Mano užklausos',
     'title_staff' => 'Užklausos',
+    'settings' => 'Nustatymai',
     'subtitle_customer' => 'Klausimai jūsų paslaugų teikėjui ir atsakymai.',
     'subtitle_staff' => 'Klientų klausimai. Paryškintose užklausose yra atsakymas, kurio dar niekas neperskaitė.',
     'new' => 'Nauja užklausa',

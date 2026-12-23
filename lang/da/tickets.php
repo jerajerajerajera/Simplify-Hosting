@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tickets for denne server',
     'title_account' => 'Mine tickets',
     'title_staff' => 'Tickets',
+    'settings' => 'Indstillinger',
     'subtitle_customer' => 'Spørgsmål til din host og deres svar.',
     'subtitle_staff' => 'Spørgsmål fra kunder. Tickets med fed skrift har et svar, som ingen har læst endnu.',
     'new' => 'Ny ticket',

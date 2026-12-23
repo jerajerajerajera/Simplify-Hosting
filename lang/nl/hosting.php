@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Factuurlinks, een klantportaal voor klanten en de Admin-pagina als startpagina voor beheerders van grote panelen.',
     'customers' => 'Voor klanten',
+    'billing_menu' => 'Facturering',
     'billing' => 'Factuurlink',
     'billing_help' => 'Waar klanten een server beheren of uitbreiden, bijvoorbeeld je klantomgeving in WHMCS, Paymenter of HostBill. {uuid} en {external_id} worden de waarden van de server zelf.',
     'client_area' => 'Link naar klantportaal',

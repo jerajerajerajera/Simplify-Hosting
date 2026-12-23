@@ -4,6 +4,7 @@ return [
     'title' => 'ホスティング',
     'description' => '請求リンク、顧客向けのクライアントエリア、大きなパネルの管理者向けの開始ページとしての Admin ページ。',
     'customers' => '顧客向け',
+    'billing_menu' => '請求',
     'billing' => '請求リンク',
     'billing_help' => '顧客がサーバーを管理・アップグレードする場所。例: WHMCS、Paymenter、HostBill のクライアントエリア。{uuid} と {external_id} はそのサーバーの値に置き換わります。',
     'client_area' => 'クライアントエリアのリンク',

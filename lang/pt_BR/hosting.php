@@ -4,6 +4,7 @@ return [
     'title' => 'Hospedagem',
     'description' => 'Links de cobrança, uma área do cliente para os clientes e a página Admin como página inicial para os administradores de painéis grandes.',
     'customers' => 'Para clientes',
+    'billing_menu' => 'Cobrança',
     'billing' => 'Link de cobrança',
     'billing_help' => 'Onde os clientes gerenciam ou melhoram um servidor, por exemplo sua área do cliente no WHMCS, Paymenter ou HostBill. {uuid} e {external_id} viram os valores do servidor.',
     'client_area' => 'Link da área do cliente',

@@ -4,6 +4,7 @@ return [
     'title' => 'Lưu trữ',
     'description' => 'Liên kết thanh toán, khu vực khách hàng cho khách hàng và trang Admin làm trang bắt đầu cho quản trị viên của panel lớn.',
     'customers' => 'Cho khách hàng',
+    'billing_menu' => 'Thanh toán',
     'billing' => 'Liên kết thanh toán',
     'billing_help' => 'Nơi khách hàng quản lý hoặc nâng cấp máy chủ, ví dụ khu vực khách hàng WHMCS, Paymenter hoặc HostBill của bạn. {uuid} và {external_id} sẽ thành giá trị của chính máy chủ đó.',
     'client_area' => 'Liên kết khu vực khách hàng',

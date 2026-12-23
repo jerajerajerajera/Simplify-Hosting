@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Linki rozliczeniowe, strefa klienta dla klientów i strona Admin jako strona startowa dla administratorów dużych paneli.',
     'customers' => 'Dla klientów',
+    'billing_menu' => 'Rozliczenia',
     'billing' => 'Link do płatności',
     'billing_help' => 'Gdzie klienci zarządzają serwerem lub go rozbudowują, np. strefa klienta w WHMCS, Paymenter lub HostBill. {uuid} i {external_id} zamieniają się w wartości serwera.',
     'client_area' => 'Link do panelu klienta',

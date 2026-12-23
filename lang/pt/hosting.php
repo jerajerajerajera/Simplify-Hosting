@@ -4,6 +4,7 @@ return [
     'title' => 'Alojamento',
     'description' => 'Links de faturação, uma área de cliente para os clientes e a página Admin como página inicial para os administradores de painéis grandes.',
     'customers' => 'Para clientes',
+    'billing_menu' => 'Faturação',
     'billing' => 'Link de faturação',
     'billing_help' => 'Onde os clientes gerem ou melhoram um servidor, por exemplo a sua área do cliente no WHMCS, Paymenter ou HostBill. {uuid} e {external_id} viram os valores do servidor.',
     'client_area' => 'Link da área de cliente',

@@ -6,6 +6,7 @@ return [
     'title_server' => 'Ticket di questo server',
     'title_account' => 'I miei ticket',
     'title_staff' => 'Ticket',
+    'settings' => 'Impostazioni',
     'subtitle_customer' => 'Le domande al tuo host e le sue risposte.',
     'subtitle_staff' => 'Domande dei clienti. I ticket in grassetto hanno una risposta che nessuno ha ancora letto.',
     'new' => 'Nuovo ticket',

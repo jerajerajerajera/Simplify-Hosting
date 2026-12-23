@@ -4,6 +4,7 @@ return [
     'title' => 'Talpinimas',
     'description' => 'Atsiskaitymo nuorodos, klientų zona klientams ir Admin puslapis kaip pradinis didelių panelių administratoriams.',
     'customers' => 'Klientams',
+    'billing_menu' => 'Atsiskaitymas',
     'billing' => 'Atsiskaitymų nuoroda',
     'billing_help' => 'Kur klientai tvarko arba padidina serverį, pavyzdžiui, jūsų WHMCS, Paymenter ar HostBill klientų zona. {uuid} ir {external_id} pakeičiami serverio reikšmėmis.',
     'client_area' => 'Kliento zonos nuoroda',

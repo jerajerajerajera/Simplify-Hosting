@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tichetele acestui server',
     'title_account' => 'Tichetele mele',
     'title_staff' => 'Tichete',
+    'settings' => 'Setări',
     'subtitle_customer' => 'Întrebări pentru furnizorul tău și răspunsurile lor.',
     'subtitle_staff' => 'Întrebări de la clienți. Tichetele îngroșate au un răspuns pe care nu l-a citit încă nimeni.',
     'new' => 'Tichet nou',

@@ -6,6 +6,7 @@ return [
     'title_server' => '이 서버의 티켓',
     'title_account' => '내 티켓',
     'title_staff' => '티켓',
+    'settings' => '설정',
     'subtitle_customer' => '호스트에게 보낸 질문과 답변입니다.',
     'subtitle_staff' => '고객의 질문입니다. 굵게 표시된 티켓에는 아직 아무도 읽지 않은 답장이 있습니다.',
     'new' => '새 티켓',

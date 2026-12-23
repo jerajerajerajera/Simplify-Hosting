@@ -6,6 +6,7 @@ return [
     'title_server' => 'Phiếu hỗ trợ của máy chủ này',
     'title_account' => 'Phiếu của tôi',
     'title_staff' => 'Phiếu hỗ trợ',
+    'settings' => 'Cài đặt',
     'subtitle_customer' => 'Câu hỏi gửi nhà cung cấp và câu trả lời của họ.',
     'subtitle_staff' => 'Câu hỏi của khách hàng. Phiếu in đậm có câu trả lời chưa ai đọc.',
     'new' => 'Phiếu mới',

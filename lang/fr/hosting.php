@@ -4,6 +4,7 @@ return [
     'title' => 'Hébergement',
     'description' => 'Liens de facturation, un espace client pour les clients et la page Admin comme page d\'accueil des admins des grands panels.',
     'customers' => 'Pour les clients',
+    'billing_menu' => 'Facturation',
     'billing' => 'Lien de facturation',
     'billing_help' => 'Où les clients gèrent ou améliorent un serveur, par exemple votre espace client WHMCS, Paymenter ou HostBill. {uuid} et {external_id} deviennent les valeurs du serveur.',
     'client_area' => 'Lien de l’espace client',

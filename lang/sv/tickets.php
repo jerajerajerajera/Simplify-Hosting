@@ -6,6 +6,7 @@ return [
     'title_server' => 'Ärenden för den här servern',
     'title_account' => 'Mina ärenden',
     'title_staff' => 'Ärenden',
+    'settings' => 'Inställningar',
     'subtitle_customer' => 'Frågor till din host och deras svar.',
     'subtitle_staff' => 'Frågor från kunder. Ärenden i fetstil har ett svar som ingen har läst än.',
     'new' => 'Nytt ärende',

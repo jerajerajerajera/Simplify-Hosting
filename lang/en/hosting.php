@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Billing links, a client area for customers, and the Admin page as the start page for admins of large panels.',
     'customers' => 'For customers',
+    'billing_menu' => 'Billing',
     'billing' => 'Billing link',
     'billing_help' => 'Where customers manage or upgrade a server, for example your WHMCS, Paymenter or HostBill client area. {uuid} and {external_id} become the server\'s own values.',
     'client_area' => 'Client area link',

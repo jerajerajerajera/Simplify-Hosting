@@ -312,10 +312,17 @@ final class Tickets
         return 'data:'.$attachment->mime.';base64,'.base64_encode((string) $disk->get($attachment->path));
     }
 
+    /** Whom the ticket is assigned to; null when that account is gone or no longer handles tickets. */
+    public static function assignee(Ticket $ticket): ?int
+    {
+        return in_array($ticket->assigned_to, self::staffIds(), true) ? $ticket->assigned_to : null;
+    }
+
     /** The one it is assigned to, otherwise everyone of support; never the writer. */
     private static function tellStaff(Ticket $ticket, User $writer, string $title, string $text): void
     {
-        $ids = $ticket->assigned_to !== null ? [$ticket->assigned_to] : self::staffIds();
+        $assignee = self::assignee($ticket);
+        $ids = $assignee !== null ? [$assignee] : self::staffIds();
         self::tell(array_values(array_diff($ids, [$writer->id])), $title, $ticket, self::staffUrl($ticket), $text);
     }
 

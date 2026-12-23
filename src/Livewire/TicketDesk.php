@@ -350,7 +350,7 @@ final class TicketDesk extends Component
     /** @return array{status: string, priority: string, assigned: string} */
     private static function sideOf(Ticket $ticket): array
     {
-        return ['status' => (string) $ticket->status, 'priority' => (string) $ticket->priority, 'assigned' => (string) ($ticket->assigned_to ?? '')];
+        return ['status' => (string) $ticket->status, 'priority' => (string) $ticket->priority, 'assigned' => (string) (Tickets::assignee($ticket) ?? '')];
     }
 
     /** @return Collection<int, Ticket> */

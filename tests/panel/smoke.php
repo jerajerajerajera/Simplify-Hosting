@@ -424,6 +424,26 @@ step('a role with Ticket › Handle handles tickets', function () use ($stranger
     must(in_array($helper->id, Tickets::staffIds(), true), 'the support role is not told about tickets');
     must(visit($helper, StaffTickets::getUrl(panel: 'admin'))->getStatusCode() === 200, 'Tickets in Admin does not open for the support role');
 });
+step('a ticket of someone who left support tells everyone of support, and its side panel still saves (HO-B7)', function () use ($admin, $customer) {
+    foreach (['no longer support', 'account removed'] as $case) {
+        $left = User::factory()->create();
+        $left->syncRoles(Role::getRootAdmin());
+        $ticket = Tickets::open($customer, null, 'Smoke: '.$case, null, 'Hello');
+        Tickets::assign($ticket, $left->id);
+        $before = $admin->notifications()->count();
+        Tickets::reply($ticket, $customer, 'Still there?', false);
+        must($admin->notifications()->count() === $before, 'a ticket assigned to someone of support told others too');
+        $case === 'account removed' ? $left->delete() : $left->syncRoles([]);
+        Tickets::reply($ticket, $customer, 'Anyone?', false);
+        must($admin->notifications()->count() === $before + 1, "nobody heard of the reply: $case");
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        Livewire::actingAs($admin)->test(TicketDesk::class, ['mode' => 'staff'])->call('show', $ticket->id)
+            ->set('side.priority', 'high')->call('saveSide')->assertHasNoErrors();
+        must($ticket->refresh()->priority === 'high' && $ticket->assigned_to === null, "the side panel did not save: $case");
+        TicketMessage::query()->where('ticket_id', $ticket->id)->delete();
+        $ticket->delete();
+    }
+});
 step('another add-on starts a ticket with its text filled in (Explain)', function () use ($customer, $server) {
     auth()->setUser($customer);
     $url = Tickets::draft($server, 'Smoke: explained error', 'Error: the port is in use');

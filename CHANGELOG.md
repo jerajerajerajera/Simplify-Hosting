@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: when a ticket was assigned to someone whose account is gone or who no longer handles tickets, nobody heard of the customer's reply, and Status and Priority of that ticket could not be saved. Everyone of support is told now, and the ticket counts as not assigned (HO-B7).
+
 ## 2.0.0-rc.4
 
 - Changed: the ticket item in a server's menu is now called Tickets, so it no longer looks like the Support link in the account menu.

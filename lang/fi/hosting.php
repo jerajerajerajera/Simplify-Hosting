@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Laskutuslinkit, asiakasalue asiakkaille ja Admin-sivu suurten paneelien ylläpitäjien aloitussivuna.',
     'customers' => 'Asiakkaille',
+    'billing_menu' => 'Laskutus',
     'billing' => 'Laskutuslinkki',
     'billing_help' => 'Missä asiakkaat hallitsevat tai päivittävät palvelinta, esimerkiksi WHMCS-, Paymenter- tai HostBill-asiakasalueesi. {uuid} ja {external_id} korvataan palvelimen omilla arvoilla.',
     'client_area' => 'Asiakasalueen linkki',

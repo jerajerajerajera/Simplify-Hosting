@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Fakturačné odkazy, klientska zóna pre zákazníkov a stránka Admin ako úvodná stránka pre adminov veľkých panelov.',
     'customers' => 'Pre zákazníkov',
+    'billing_menu' => 'Fakturácia',
     'billing' => 'Odkaz na fakturáciu',
     'billing_help' => 'Kde zákazníci spravujú alebo rozširujú server, napríklad vaša klientska zóna vo WHMCS, Paymenter alebo HostBill. {uuid} a {external_id} sa nahradia hodnotami servera.',
     'client_area' => 'Odkaz na klientsku zónu',

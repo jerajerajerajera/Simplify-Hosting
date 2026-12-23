@@ -4,6 +4,7 @@ return [
     'title' => 'Barındırma',
     'description' => 'Faturalandırma bağlantıları, müşteriler için müşteri alanı ve büyük panellerin yöneticileri için başlangıç sayfası olarak Admin sayfası.',
     'customers' => 'Müşteriler için',
+    'billing_menu' => 'Faturalandırma',
     'billing' => 'Faturalandırma bağlantısı',
     'billing_help' => 'Müşterilerin sunucuyu yönettiği veya yükselttiği yer; örneğin WHMCS, Paymenter veya HostBill müşteri alanın. {uuid} ve {external_id} sunucunun kendi değerleri olur.',
     'client_area' => 'Müşteri alanı bağlantısı',

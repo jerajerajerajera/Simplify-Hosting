@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Számlázási linkek, ügyfélterület az ügyfeleknek és az Admin oldal mint kezdőlap a nagy panelek adminjainak.',
     'customers' => 'Ügyfeleknek',
+    'billing_menu' => 'Számlázás',
     'billing' => 'Számlázási hivatkozás',
     'billing_help' => 'Ahol az ügyfelek kezelik vagy bővítik a szervert, például a WHMCS, Paymenter vagy HostBill ügyfélterületed. A {uuid} és {external_id} a szerver saját értékeire cserélődik.',
     'client_area' => 'Ügyfélkapu linkje',

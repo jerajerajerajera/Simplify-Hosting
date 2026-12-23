@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tickets for this server',
     'title_account' => 'My tickets',
     'title_staff' => 'Tickets',
+    'settings' => 'Settings',
     'subtitle_customer' => 'Questions to your host, and their answers.',
     'subtitle_staff' => 'Questions from customers. Bold tickets have a reply nobody has read yet.',
     'new' => 'New ticket',

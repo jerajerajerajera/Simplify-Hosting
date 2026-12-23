@@ -13,6 +13,7 @@ use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\Button;
 use Simplify\Core\Filament\Admin\Pages\Settings as SimplifySettings;
 use Simplify\Hosting\Filament\Admin\Pages\HostingSettings;
+use Simplify\Hosting\Filament\Admin\Pages\Tickets as TicketsPage;
 use Simplify\Hosting\Filament\App\Pages\MyTickets;
 use Simplify\Hosting\Livewire\HostingSettingsForm;
 use Simplify\Hosting\Services\Settings;
@@ -62,6 +63,29 @@ final class HostingAddon extends Addon
         return HostingSettingsForm::class;
     }
 
+    /**
+     * Where Hosting is in Simplify's admin menu, by what someone looks for (add-on API 19). Tickets is the page with the
+     * tickets, for everyone who handles them; its settings open from there. Until tickets are on, the line opens them.
+     *
+     * @return list<array{group?: string, key: string, label: string, part?: string, url?: string, under?: string}>
+     */
+    public function adminPages(): array
+    {
+        $tickets = ['group' => 'people', 'key' => 'tickets', 'label' => __('simplify-hosting::tickets.title_staff')];
+        $desk = TicketsPage::shouldRegisterNavigation();
+        if (! HostingSettings::canAccess()) {
+            return $desk ? [[...$tickets, 'url' => TicketsPage::getUrl(panel: 'admin')]] : [];
+        }
+
+        return [
+            // The gear on the page with the tickets.
+            ['key' => 'ticket-settings', 'under' => 'page:tickets', 'label' => $tickets['label'], 'part' => 'tickets'],
+            [...$tickets, ...($desk ? ['url' => TicketsPage::getUrl(panel: 'admin')] : ['part' => 'tickets'])],
+            ['group' => 'connections', 'key' => 'billing', 'label' => __('simplify-hosting::hosting.billing_menu'), 'part' => 'customers'],
+            ['group' => 'settings', 'key' => 'start', 'label' => '', 'part' => 'admins'],
+        ];
+    }
+
     public function serverLinks(Server $server): array
     {
         $url = Settings::billing($server);
@@ -89,10 +113,13 @@ final class HostingAddon extends Addon
         return $links;
     }
 
-    /** My tickets in Simplify's account menu, while the hoster has tickets on (Simplify 1.5.5+, add-on API 4). */
+    /**
+     * My tickets in Simplify's account menu, while the hoster has tickets on (Simplify 1.5.5+, add-on API 4). Primary:
+     * from API 19 it is the one line for help, and My tickets has the panel's support link too.
+     */
     public function accountPages(User $user): array
     {
-        return Tickets::enabled() ? [new Button(__('simplify-hosting::tickets.title_account'), MyTickets::getUrl(panel: 'app'), 'tabler-lifebuoy')] : [];
+        return Tickets::enabled() ? [new Button(__('simplify-hosting::tickets.title_account'), MyTickets::getUrl(panel: 'app'), 'tabler-lifebuoy', HostingSettings::inSimplifyMenu())] : [];
     }
 
     /** Simplify's host mode, before Simplify had its Admin page (Simplify 1.5.5 and older). */

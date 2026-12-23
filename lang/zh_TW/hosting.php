@@ -4,6 +4,7 @@ return [
     'title' => '託管',
     'description' => '帳單連結、給客戶的客戶專區，以及作為大型面板管理員起始頁的 Admin 頁面。',
     'customers' => '面向客戶',
+    'billing_menu' => '帳單',
     'billing' => '帳單連結',
     'billing_help' => '客戶管理或升級伺服器的地方，例如你的 WHMCS、Paymenter 或 HostBill 客戶專區。{uuid} 和 {external_id} 會換成該伺服器的值。',
     'client_area' => '客戶專區連結',

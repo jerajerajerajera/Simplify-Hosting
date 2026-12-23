@@ -6,6 +6,7 @@ return [
     'title_server' => 'A szerver jegyei',
     'title_account' => 'Jegyeim',
     'title_staff' => 'Jegyek',
+    'settings' => 'Beállítások',
     'subtitle_customer' => 'Kérdések a szolgáltatódnak és a válaszaik.',
     'subtitle_staff' => 'Ügyfelek kérdései. A félkövér jegyekben olyan válasz van, amit még senki sem olvasott.',
     'new' => 'Új jegy',

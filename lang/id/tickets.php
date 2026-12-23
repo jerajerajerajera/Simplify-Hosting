@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tiket untuk server ini',
     'title_account' => 'Tiket saya',
     'title_staff' => 'Tiket',
+    'settings' => 'Pengaturan',
     'subtitle_customer' => 'Pertanyaan untuk penyedia hosting Anda dan jawabannya.',
     'subtitle_staff' => 'Pertanyaan dari pelanggan. Tiket tebal punya balasan yang belum dibaca siapa pun.',
     'new' => 'Tiket baru',

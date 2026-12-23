@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tickets voor deze server',
     'title_account' => 'Mijn tickets',
     'title_staff' => 'Tickets',
+    'settings' => 'Instellingen',
     'subtitle_customer' => 'Vragen aan je host, en hun antwoorden.',
     'subtitle_staff' => 'Vragen van klanten. Vetgedrukte tickets hebben een reactie die nog niemand heeft gelezen.',
     'new' => 'Nieuw ticket',

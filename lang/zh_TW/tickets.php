@@ -6,6 +6,7 @@ return [
     'title_server' => '此伺服器的工單',
     'title_account' => '我的工單',
     'title_staff' => '工單',
+    'settings' => '設定',
     'subtitle_customer' => '你向主機商提出的問題及其回覆。',
     'subtitle_staff' => '客戶的問題。粗體工單有尚未有人閱讀的回覆。',
     'new' => '新增工單',

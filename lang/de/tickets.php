@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tickets für diesen Server',
     'title_account' => 'Meine Tickets',
     'title_staff' => 'Tickets',
+    'settings' => 'Einstellungen',
     'subtitle_customer' => 'Fragen an deinen Host und ihre Antworten.',
     'subtitle_staff' => 'Fragen von Kunden. Fett gedruckte Tickets haben eine Antwort, die noch niemand gelesen hat.',
     'new' => 'Neues Ticket',

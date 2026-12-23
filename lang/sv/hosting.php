@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Faktureringslänkar, ett kundområde för kunder och Admin-sidan som startsida för admins av stora paneler.',
     'customers' => 'För kunder',
+    'billing_menu' => 'Fakturering',
     'billing' => 'Faktureringslänk',
     'billing_help' => 'Där kunder hanterar eller uppgraderar en server, till exempel ditt kundområde i WHMCS, Paymenter eller HostBill. {uuid} och {external_id} blir serverns egna värden.',
     'client_area' => 'Länk till kundportalen',

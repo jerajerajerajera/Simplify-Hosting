@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tiketi za ovaj server',
     'title_account' => 'Moji tiketi',
     'title_staff' => 'Tiketi',
+    'settings' => 'Подешавања',
     'subtitle_customer' => 'Pitanja vašem hostingu i njihovi odgovori.',
     'subtitle_staff' => 'Pitanja klijenata. Podebljani tiketi imaju odgovor koji još niko nije pročitao.',
     'new' => 'Novi tiket',

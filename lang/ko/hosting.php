@@ -4,6 +4,7 @@ return [
     'title' => '호스팅',
     'description' => '결제 링크, 고객용 클라이언트 영역, 그리고 큰 패널 관리자의 시작 페이지인 Admin 페이지.',
     'customers' => '고객용',
+    'billing_menu' => '결제',
     'billing' => '결제 링크',
     'billing_help' => '고객이 서버를 관리하거나 업그레이드하는 곳. 예: WHMCS, Paymenter 또는 HostBill 고객 영역. {uuid}와 {external_id}는 해당 서버의 값으로 바뀝니다.',
     'client_area' => '고객 영역 링크',

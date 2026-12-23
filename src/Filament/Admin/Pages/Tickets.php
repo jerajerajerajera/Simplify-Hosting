@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Simplify\Hosting\Filament\Admin\Pages;
 
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Pages\Page;
+use Simplify\Core\Filament\Admin\Pages\Settings as SimplifySettings;
 use Simplify\Hosting\Models\Ticket;
 use Simplify\Hosting\Services\Tickets as TicketService;
 
@@ -52,6 +54,26 @@ final class Tickets extends Page
     public function getTitle(): string
     {
         return __('simplify-hosting::tickets.title_staff');
+    }
+
+    /** With Simplify the ticket settings open from here: the menu's Tickets is this page (HostingAddon::adminPages). */
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('settings')
+                ->label(__('simplify-hosting::tickets.settings'))
+                ->icon('tabler-settings')
+                ->color('gray')
+                ->visible(fn () => HostingSettings::canAccess())
+                ->url(fn () => self::settingsUrl()),
+        ];
+    }
+
+    private static function settingsUrl(): string
+    {
+        return HostingSettings::inSimplifyMenu()
+            ? SimplifySettings::getUrl(['tab' => 'addons', 'page' => 'ticket-settings'], panel: 'admin')
+            : HostingSettings::getUrl(panel: 'admin');
     }
 
     public function mount(): void

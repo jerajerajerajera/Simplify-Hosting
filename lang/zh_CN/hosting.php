@@ -4,6 +4,7 @@ return [
     'title' => '托管',
     'description' => '账单链接、面向客户的客户区，以及作为大型面板管理员起始页的 Admin 页面。',
     'customers' => '面向客户',
+    'billing_menu' => '账单',
     'billing' => '账单链接',
     'billing_help' => '客户管理或升级服务器的地方，例如你的 WHMCS、Paymenter 或 HostBill 客户区。{uuid} 和 {external_id} 会替换为该服务器的值。',
     'client_area' => '客户中心链接',

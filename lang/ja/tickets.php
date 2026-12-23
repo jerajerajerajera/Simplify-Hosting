@@ -6,6 +6,7 @@ return [
     'title_server' => 'このサーバーのチケット',
     'title_account' => 'マイチケット',
     'title_staff' => 'チケット',
+    'settings' => '設定',
     'subtitle_customer' => 'ホストへの質問とその回答。',
     'subtitle_staff' => 'お客様からの質問です。太字のチケットには、まだ誰も読んでいない返信があります。',
     'new' => '新しいチケット',

@@ -6,6 +6,7 @@ return [
     'title_server' => 'Tikety tohoto serveru',
     'title_account' => 'Moje tikety',
     'title_staff' => 'Tikety',
+    'settings' => 'Nastavení',
     'subtitle_customer' => 'Otázky pro vašeho hostitele a jejich odpovědi.',
     'subtitle_staff' => 'Otázky zákazníků. Tučné tikety mají odpověď, kterou ještě nikdo nečetl.',
     'new' => 'Nový tiket',

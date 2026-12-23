@@ -4,6 +4,7 @@ return [
     'title' => 'Hosting',
     'description' => 'Tautan tagihan, area klien untuk pelanggan, dan halaman Admin sebagai halaman awal bagi admin panel besar.',
     'customers' => 'Untuk pelanggan',
+    'billing_menu' => 'Penagihan',
     'billing' => 'Tautan tagihan',
     'billing_help' => 'Tempat pelanggan mengelola atau meningkatkan server, misalnya area klien WHMCS, Paymenter, atau HostBill Anda. {uuid} dan {external_id} menjadi nilai server itu sendiri.',
     'client_area' => 'Tautan area klien',

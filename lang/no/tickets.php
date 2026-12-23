@@ -6,6 +6,7 @@ return [
     'title_server' => 'Saker for denne serveren',
     'title_account' => 'Mine saker',
     'title_staff' => 'Saker',
+    'settings' => 'Innstillinger',
     'subtitle_customer' => 'Spørsmål til verten din og svarene.',
     'subtitle_staff' => 'Spørsmål fra kunder. Saker i fet skrift har et svar som ingen har lest ennå.',
     'new' => 'Ny sak',

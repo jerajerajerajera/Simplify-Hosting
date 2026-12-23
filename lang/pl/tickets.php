@@ -6,6 +6,7 @@ return [
     'title_server' => 'Zgłoszenia tego serwera',
     'title_account' => 'Moje zgłoszenia',
     'title_staff' => 'Zgłoszenia',
+    'settings' => 'Ustawienia',
     'subtitle_customer' => 'Pytania do Twojego hostingu i odpowiedzi.',
     'subtitle_staff' => 'Pytania klientów. Pogrubione zgłoszenia mają odpowiedź, której nikt jeszcze nie przeczytał.',
     'new' => 'Nowe zgłoszenie',

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed: with the newest Simplify, its settings are one page in the Admin menu, Settings › Plugins › Hosting, with the ticket settings folded. Tickets themselves are under Plugins.
+
 ## 2.0.0-rc.5
 
 - Changed: with the newest Simplify, its settings stand at their subject in the Admin menu: Billing under Connections, Tickets under People with a gear for the ticket settings, and the start page for admins under Start page & maintenance.

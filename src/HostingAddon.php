@@ -64,26 +64,16 @@ final class HostingAddon extends Addon
     }
 
     /**
-     * Where Hosting is in Simplify's admin menu, by what someone looks for (add-on API 19). Tickets is the page with the
-     * tickets, for everyone who handles them; its settings open from there. Until tickets are on, the line opens them.
+     * Tickets, for everyone who handles them, as a page of its own under Plugins in Simplify's admin menu (add-on API
+     * 20). The settings have a line of their own under Settings › Plugins by themselves.
      *
-     * @return list<array{group?: string, key: string, label: string, part?: string, url?: string, under?: string}>
+     * @return list<array{key: string, label: string, url: string}>
      */
     public function adminPages(): array
     {
-        $tickets = ['group' => 'people', 'key' => 'tickets', 'label' => __('simplify-hosting::tickets.title_staff')];
-        $desk = TicketsPage::shouldRegisterNavigation();
-        if (! HostingSettings::canAccess()) {
-            return $desk ? [[...$tickets, 'url' => TicketsPage::getUrl(panel: 'admin')]] : [];
-        }
-
-        return [
-            // The gear on the page with the tickets.
-            ['key' => 'ticket-settings', 'under' => 'page:tickets', 'label' => $tickets['label'], 'part' => 'tickets'],
-            [...$tickets, ...($desk ? ['url' => TicketsPage::getUrl(panel: 'admin')] : ['part' => 'tickets'])],
-            ['group' => 'connections', 'key' => 'billing', 'label' => __('simplify-hosting::hosting.billing_menu'), 'part' => 'customers'],
-            ['group' => 'settings', 'key' => 'start', 'label' => '', 'part' => 'admins'],
-        ];
+        return HostingSettings::coreApi() >= 20 && TicketsPage::shouldRegisterNavigation()
+            ? [['key' => 'tickets', 'label' => __('simplify-hosting::tickets.title_staff'), 'url' => TicketsPage::getUrl(panel: 'admin')]]
+            : [];
     }
 
     public function serverLinks(Server $server): array

@@ -34,19 +34,19 @@ final class HostingSettings extends Page
     /** Whether Simplify shows Hosting's settings in its own settings (Simplify's ADDONS.md, "Settings"). */
     public static function inSimplifySettings(): bool
     {
-        return class_exists(Addon::class) && defined(Addon::class.'::API') && self::coreApi() >= 8;
+        return self::coreApi() >= 8;
     }
 
     /** Whether Simplify's admin menu is by subject, with one line for help in the account menu (add-on API 19). */
     public static function inSimplifyMenu(): bool
     {
-        return class_exists(Addon::class) && defined(Addon::class.'::API') && self::coreApi() >= 19;
+        return self::coreApi() >= 19;
     }
 
-    /** The add-on API of the installed Simplify, read at run time: the panel may have an older or newer core than the one checked against. */
-    private static function coreApi(): int
+    /** The add-on API of the installed Simplify, read at run time: the panel may have an older or newer core than the one checked against; 0 without one. */
+    public static function coreApi(): int
     {
-        return (int) constant(Addon::class.'::API');
+        return class_exists(Addon::class) && defined(Addon::class.'::API') ? (int) constant(Addon::class.'::API') : 0;
     }
 
     public static function shouldRegisterNavigation(): bool

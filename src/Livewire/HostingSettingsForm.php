@@ -18,7 +18,6 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\View;
-use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Simplify\Hosting\Services\BillingSystems;
@@ -35,10 +34,6 @@ final class HostingSettingsForm extends Component implements HasSchemas
     use InteractsWithForms;
 
     private const T = 'simplify-hosting::hosting.';
-
-    /** The one part Simplify's admin menu asked for: customers, admins or tickets (HostingAddon::adminPages); null for all. */
-    #[Locked]
-    public ?string $part = null;
 
     /** @var array<string, mixed>|null */
     public ?array $data = [];
@@ -62,12 +57,7 @@ final class HostingSettingsForm extends Component implements HasSchemas
 
     public function form(Schema $schema): Schema
     {
-        return $schema->statePath('data')->components(match ($this->part) {
-            'customers' => [self::sections()[0]],
-            'admins' => [self::sections()[1]],
-            'tickets' => [self::tickets()],
-            default => [...self::sections(), self::tickets()],
-        });
+        return $schema->statePath('data')->components([...self::sections(), self::tickets()->collapsible()->collapsed()]);
     }
 
     /**

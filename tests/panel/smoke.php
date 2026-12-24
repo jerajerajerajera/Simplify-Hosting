@@ -502,13 +502,19 @@ step('a subuser opens a ticket about a server they help with from My tickets (HO
     // Last: actingAs() changes the user for every component after it, $desk too.
     must(! array_key_exists($server->id, Livewire::actingAs($stranger)->test(TicketDesk::class, ['mode' => 'account'])->instance()->servers()), 'someone without access sees the server');
 });
-step('with the newest Simplify the settings stand at their subject (V71)', function () use ($admin, $stranger) {
+step('Tickets is a page under Plugins for who handles them, and has a gear only without Simplify (V72)', function () use ($admin, $stranger) {
     auth()->login($admin);
-    $pages = array_column(app(HostingAddon::class)->adminPages(), null, 'key');
-    must(array_keys($pages) === ['ticket-settings', 'tickets', 'billing', 'start'], 'the pages are not there: '.json_encode(array_keys($pages)));
-    must($pages['billing']['group'] === 'connections' && $pages['tickets']['group'] === 'people' && $pages['ticket-settings']['under'] === 'page:tickets', 'a page stands at another subject');
+    $pages = app(HostingAddon::class)->adminPages();
+    $new = HostingSettings::coreApi() >= 20;
+    must(array_column($pages, 'key') === ($new && StaffTickets::shouldRegisterNavigation() ? ['tickets'] : []), 'the pages are not there: '.json_encode($pages));
+    must($pages === [] || $pages[0]['url'] === StaffTickets::getUrl(panel: 'admin'), 'Tickets opens another page');
     auth()->login($stranger);
-    must(app(HostingAddon::class)->adminPages() === [], 'someone without rights gets the settings');
+    must(app(HostingAddon::class)->adminPages() === [], 'someone without rights gets Tickets');
+    if (StaffTickets::shouldRegisterNavigation() || $new) {
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        $page = Livewire::actingAs($admin)->test(StaffTickets::class);
+        HostingSettings::inSimplifySettings() ? $page->assertActionHidden('settings') : $page->assertActionVisible('settings');
+    }
 });
 step('the server menu says Tickets, the account menu My tickets', function () {
     must(Support::getNavigationLabel() === __('simplify-hosting::tickets.server_menu') && __('simplify-hosting::tickets.server_menu') === 'Tickets', 'the server menu item is still called '.Support::getNavigationLabel());

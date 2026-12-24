@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.6
+
 - Changed: with the newest Simplify, its settings are one page in the Admin menu, Settings › Plugins › Hosting, with the ticket settings folded. Tickets themselves are under Plugins.
 - Changed: on a phone the ticket list shows the subject, the server and the status, so no word is cut into letters.
 

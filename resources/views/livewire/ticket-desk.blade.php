@@ -243,28 +243,28 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>#</th><th>{{ $t('subject') }}</th>
-                                @if ($staff)<th>{{ $t('customer') }}</th>@endif
+                                <th class="sh-more">#</th><th>{{ $t('subject') }}</th>
+                                @if ($staff)<th class="sh-more">{{ $t('customer') }}</th>@endif
                                 @if ($this->mode !== 'server')<th>{{ $t('server') }}</th>@endif
-                                @if ($staff)<th>{{ $t('assigned_to') }}</th>@endif
-                                <th>{{ $t('priority') }}</th><th>{{ $t('status') }}</th><th>{{ $t('last_reply') }}</th>
+                                @if ($staff)<th class="sh-more">{{ $t('assigned_to') }}</th>@endif
+                                <th class="sh-more">{{ $t('priority') }}</th><th>{{ $t('status') }}</th><th class="sh-more">{{ $t('last_reply') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($tickets as $row)
                                 @php($unread = $staff ? $row->staff_unread : $row->customer_unread)
                                 <tr wire:key="ticket-{{ $row->id }}" wire:click="show({{ $row->id }})" @class(['is-unread' => $unread && $row->status !== 'closed'])>
-                                    <td class="sh-num">{{ $row->id }}</td>
+                                    <td class="sh-num sh-more">{{ $row->id }}</td>
                                     <td>
                                         <button type="button" class="sh-link" wire:click.stop="show({{ $row->id }})">{{ $row->subject }}</button>
                                         @if ($row->category)<span class="sh-sub">{{ $row->category }}</span>@endif
                                     </td>
-                                    @if ($staff)<td>{{ $name($row->user) }}</td>@endif
+                                    @if ($staff)<td class="sh-more">{{ $name($row->user) }}</td>@endif
                                     @if ($this->mode !== 'server')<td>{{ $row->server?->name ?? ($row->server_id ? $t('deleted_server') : $t('no_server')) }}</td>@endif
-                                    @if ($staff)<td>{{ $row->assignee?->username ?? $t('nobody') }}</td>@endif
-                                    <td><x-filament::badge :color="['high' => 'warning', 'normal' => 'gray', 'low' => 'gray'][$row->priority] ?? 'gray'" size="sm">{{ $priorityLabel($row->priority) }}</x-filament::badge></td>
+                                    @if ($staff)<td class="sh-more">{{ $row->assignee?->username ?? $t('nobody') }}</td>@endif
+                                    <td class="sh-more"><x-filament::badge :color="['high' => 'warning', 'normal' => 'gray', 'low' => 'gray'][$row->priority] ?? 'gray'" size="sm">{{ $priorityLabel($row->priority) }}</x-filament::badge></td>
                                     <td><x-filament::badge :color="$statusColor($row->status)" size="sm">{{ $statusLabel($row->status) }}</x-filament::badge></td>
-                                    <td class="sh-num">{{ $row->last_reply_at?->diffForHumans() }}</td>
+                                    <td class="sh-num sh-more">{{ $row->last_reply_at?->diffForHumans() }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

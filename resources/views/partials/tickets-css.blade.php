@@ -13,6 +13,9 @@
 .sh-table tbody tr{cursor:pointer}
 .sh-table tbody tr:hover{background:var(--sh-raised)}
 .sh-table tr.is-unread .sh-link{font-weight:600}
+.sh-table :is(th,td){overflow-wrap:normal;word-break:normal}
+.sh-table .fi-badge,.sh-table .fi-badge *{overflow:visible;white-space:nowrap}
+@media (max-width:37.5rem){.sh-table table{min-width:0}.sh-table .sh-more{display:none}.sh-search{flex:1 1 100%}}
 .sh-link{all:unset;cursor:pointer;display:block}
 .sh-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
 .sh-sub,.sh-hint{display:block;color:var(--sh-muted);font-size:.75rem}
